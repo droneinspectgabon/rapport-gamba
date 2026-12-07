@@ -110,3 +110,60 @@
     apply();
   }
 })();
+
+/* ==== Onglets des chapitres (ajout v2) ==== */
+(function () {
+  "use strict";
+  var courts = {
+    "1": "Introduction", "2": "Référentiels", "3": "Méthodologie", "4": "Géodésie",
+    "5": "Emprise du levé", "6": "Produits cartographiques", "7": "Inventaire",
+    "8": "Cartographie VSS", "9": "Fiches obstacles", "10": "Comparaison 2014",
+    "11": "Pentes de piste", "12": "Synthèse", "13": "Recommandations"
+  };
+  var src = document.querySelectorAll("#toc a.lvl1");
+  var topbar = document.querySelector(".topbar");
+  if (!src.length || !topbar) return;
+
+  var nav = document.createElement("nav");
+  nav.className = "chapter-tabs";
+  nav.setAttribute("aria-label", "Chapitres");
+  var ol = document.createElement("ol");
+  var tabs = [];
+  src.forEach(function (a) {
+    var n = (a.querySelector(".n") || {}).textContent || "";
+    n = n.trim();
+    var full = a.textContent.replace(n, "").trim();
+    var li = document.createElement("li");
+    var t = document.createElement("a");
+    t.href = a.getAttribute("href");
+    t.title = full;
+    t.innerHTML = '<span class="n">' + (n === "·" || !n ? "A" : n) + "</span>" +
+      (courts[n] || (n === "·" ? "Annexes" : full));
+    li.appendChild(t);
+    ol.appendChild(li);
+    tabs.push(t);
+  });
+  nav.appendChild(ol);
+  topbar.insertAdjacentElement("afterend", nav);
+
+  var sections = tabs.map(function (t) {
+    return document.getElementById(decodeURIComponent(t.getAttribute("href").slice(1)));
+  });
+  var current = -1;
+  function update() {
+    var y = window.innerHeight * 0.3, idx = -1;
+    sections.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < y) idx = i; });
+    if (idx === current) return;
+    current = idx;
+    tabs.forEach(function (t, i) { t.classList.toggle("active", i === idx); });
+    if (idx >= 0) {
+      var t = tabs[idx], box = ol.getBoundingClientRect(), r = t.getBoundingClientRect();
+      if (r.left < box.left + 30 || r.right > box.right - 30) {
+        ol.scrollLeft += r.left - box.left - box.width / 2 + r.width / 2;
+      }
+    }
+  }
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();

@@ -258,3 +258,94 @@ tbody tr:hover td { background: var(--blue-soft); }
 th p, th strong, th em { color: inherit !important; margin: 0; }
 td p, th p { max-width: none !important; }
 .chap .tbl-scroll { box-shadow: inset -12px 0 12px -12px rgba(13, 25, 35, .18); }
+
+/* ==== Onglets des chapitres et fond dégradé (ajout v2) ==== */
+:root { --tabs: 52px; }
+html { scroll-padding-top: calc(var(--topbar) + var(--tabs) + 16px); }
+
+/* Fond de page : dégradé bleu-gris avec trame discrète type carte aéronautique */
+body {
+  background:
+    radial-gradient(1200px 600px at 100% 0%, rgba(80, 110, 76, .10), transparent 60%),
+    radial-gradient(900px 500px at 0% 30%, rgba(22, 40, 58, .10), transparent 60%),
+    linear-gradient(180deg, #e9eef3 0%, #dfe6ed 100%);
+  background-attachment: fixed;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background-image:
+    linear-gradient(rgba(22, 40, 58, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 40, 58, .045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Barre d'onglets sous la barre supérieure */
+.chapter-tabs {
+  position: sticky; top: var(--topbar); z-index: 49; height: var(--tabs);
+  background: linear-gradient(90deg, #0d1923 0%, #16283a 55%, #1d3a2f 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 6px 18px rgba(13, 25, 35, .18);
+}
+.chapter-tabs ol {
+  list-style: none; margin: 0 auto; padding: 0 clamp(12px, 3vw, 36px); height: 100%;
+  display: flex; align-items: stretch; gap: 2px; overflow-x: auto; scrollbar-width: none;
+  max-width: 1320px; scroll-behavior: smooth;
+}
+.chapter-tabs ol::-webkit-scrollbar { display: none; }
+.chapter-tabs a {
+  position: relative; display: flex; align-items: center; gap: 8px; height: 100%;
+  padding: 0 14px; white-space: nowrap; text-decoration: none;
+  color: rgba(255, 255, 255, .68); font: 500 14px/1 var(--sans); transition: color .15s, background .15s;
+}
+.chapter-tabs a .n {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px;
+  border-radius: 6px; font: 500 11.5px/1 var(--mono); background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .75);
+}
+.chapter-tabs a:hover { color: #fff; background: rgba(255, 255, 255, .05); }
+.chapter-tabs a.active { color: #fff; }
+.chapter-tabs a.active .n { background: var(--amber); color: var(--navy); }
+.chapter-tabs a::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0;
+  background: var(--amber); transform: scaleX(0); transition: transform .2s ease;
+}
+.chapter-tabs a.active::after { transform: scaleX(1); }
+.chapter-tabs::before, .chapter-tabs::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 28px; pointer-events: none; z-index: 1;
+}
+.chapter-tabs::before { left: 0; background: linear-gradient(90deg, #0d1923, transparent); }
+.chapter-tabs::after { right: 0; background: linear-gradient(270deg, #1d3a2f, transparent); }
+
+/* Le sommaire latéral passe sous les onglets */
+.toc { top: calc(var(--topbar) + var(--tabs) + 20px); max-height: calc(100vh - var(--topbar) - var(--tabs) - 40px); }
+
+/* Chapitres : bandeau d'en-tête dégradé et corps légèrement teinté */
+.chap {
+  padding: 0; overflow: hidden; border: 1px solid rgba(22, 40, 58, .08);
+  background: linear-gradient(180deg, #ffffff 0%, #fbfcfd 100%);
+  box-shadow: 0 1px 2px rgba(13, 25, 35, .06), 0 14px 40px rgba(13, 25, 35, .10);
+}
+.chap > *:not(.chap-head) { margin-left: clamp(24px, 4vw, 52px); margin-right: clamp(24px, 4vw, 52px); }
+.chap > *:last-child { margin-bottom: clamp(24px, 4vw, 48px); }
+.chap-head {
+  position: relative; margin: 0 0 28px; padding: clamp(26px, 3.4vw, 40px) clamp(24px, 4vw, 52px);
+  border-bottom: 0; color: #fff;
+  background:
+    radial-gradient(600px 200px at 100% 0%, rgba(232, 185, 49, .16), transparent 70%),
+    linear-gradient(120deg, #0d1923 0%, #16283a 60%, #22463a 100%);
+}
+.chap-head::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, var(--amber) 0%, #8fb07f 50%, transparent 100%);
+}
+.chap-head .kicker { color: var(--amber); }
+.chap-head .chap-title { color: #fff; }
+.chap h3 { padding-left: 14px; border-left: 3px solid var(--green); }
+.doc-info { background: linear-gradient(180deg, #fff, #f7f9fb); border: 1px solid rgba(22, 40, 58, .08); }
+.stats { border: 1px solid rgba(22, 40, 58, .08); }
+
+@media (max-width: 960px) {
+  :root { --tabs: 48px; }
+  .chapter-tabs a { padding: 0 11px; font-size: 13.5px; }
+  .toc { top: var(--topbar); }
+}
+@media print { .chapter-tabs, body::before { display: none !important; } .chap-head { color: #000; background: none; } }

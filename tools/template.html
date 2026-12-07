@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITRE}} – {{AERODROME}} | {{PRESTATAIRE}}</title>
+<meta name="description" content="{{SOUSTITRE}}. Rapport {{REFERENCE}}, {{DATE}}.">
+<!-- Rapport client : le site n'est pas référencé par les moteurs de recherche. Supprimer la ligne suivante pour l'autoriser. -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="{{TITRE}} – {{AERODROME}}">
+<meta property="og:description" content="{{SOUSTITRE}}">
+<meta property="og:image" content="assets/img/hero-piste.jpg">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Haut de page">
+    <img src="assets/img/logo-blanc.png" alt="{{PRESTATAIRE}}" height="34">
+  </a>
+  <span class="topbar-title">{{AERODROME}} · {{DATE}}</span>
+  <div class="topbar-actions">
+    <button class="btn ghost" id="toc-toggle" aria-controls="toc" aria-expanded="false">Sommaire</button>
+    <a class="btn primary" href="{{PDF}}" download>Télécharger le PDF</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="Piste 13/31 de l'aérodrome de Gamba vue depuis le seuil 13"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Rapport technique · {{REFERENCE}}</p>
+    <h1>{{TITRE}}<span>{{AERODROME}}</span></h1>
+    <p class="lead">{{SOUSTITRE}}.</p>
+    <dl class="meta">
+      <div><dt>Client</dt><dd>{{CLIENT}}</dd></div>
+      <div><dt>Prestataire</dt><dd>{{PRESTATAIRE}}</dd></div>
+      <div><dt>Version</dt><dd>{{VERSION}}</dd></div>
+      <div><dt>Date</dt><dd>{{DATE}}</dd></div>
+    </dl>
+    <div class="hero-cta">
+      <a class="btn primary lg" href="#introduction">Lire le rapport</a>
+      <a class="btn light lg" href="{{PDF}}" download>Télécharger le PDF ({{PDF_SIZE}} Mo)</a>
+    </div>
+  </div>
+  <div class="runway-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</section>
+
+<section class="stats" aria-label="Chiffres clés">
+  {{STATS}}
+</section>
+
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="Sommaire">
+    <p class="toc-head">Sommaire</p>
+    <ol>{{NAV}}</ol>
+    <a class="toc-pdf" href="{{PDF}}" download>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 3.3 3.3V3h2zM5 18h14v2H5z"/></svg>
+      Rapport complet (PDF)
+    </a>
+  </nav>
+
+  <main class="content">
+    <details class="doc-info">
+      <summary>Fiche de contrôle du document et sigles</summary>
+      <h3>Fiche de contrôle</h3>
+      <div class="tbl-scroll">{{FICHE}}</div>
+      <h3>Acronymes, sigles et abréviations</h3>
+      <div class="tbl-scroll">{{SIGLES}}</div>
+    </details>
+
+    {{SECTIONS}}
+
+    <section class="download" id="telecharger">
+      <div>
+        <span class="kicker">Rapport complet</span>
+        <h2>Télécharger le rapport au format PDF</h2>
+        <p>Version de référence du document {{REFERENCE}} ({{VERSION}}, {{DATE}}), avec la mise en page, les tableaux et toutes les figures.</p>
+      </div>
+      <a class="btn primary lg" href="{{PDF}}" download>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 3.3 3.3V3h2zM5 18h14v2H5z"/></svg>
+        Télécharger le PDF · {{PDF_SIZE}} Mo
+      </a>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <img src="assets/img/logo-blanc.png" alt="{{PRESTATAIRE}}" height="40">
+  <p>{{PRESTATAIRE}} pour {{CLIENT}} · {{REFERENCE}} · {{VERSION}} · {{DATE}}</p>
+  <p class="small">Système géodésique WGS 84 · Projection UTM 32 Sud (EPSG 32732) · Altitudes EGM2008</p>
+</footer>
+
+<a class="to-top" href="#top" aria-label="Revenir en haut">↑</a>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Fermer">×</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

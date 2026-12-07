@@ -1,0 +1,1609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relevé et caractérisation des obstacles – Aérodrome de Gamba – FOGX | Drone Inspect Gabon</title>
+<meta name="description" content="Mission d’actualisation de l’inventaire des obstacles par acquisition LiDAR aéroportée et imagerie photogrammétrique. Rapport DROING-ASSALA-FOGX-RPT-2026-001, Juillet 2026.">
+<!-- Rapport client : le site n'est pas référencé par les moteurs de recherche. Supprimer la ligne suivante pour l'autoriser. -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Relevé et caractérisation des obstacles – Aérodrome de Gamba – FOGX">
+<meta property="og:description" content="Mission d’actualisation de l’inventaire des obstacles par acquisition LiDAR aéroportée et imagerie photogrammétrique">
+<meta property="og:image" content="assets/img/hero-piste.jpg">
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Haut de page">
+    <img src="assets/img/logo-blanc.png" alt="Drone Inspect Gabon" height="34">
+  </a>
+  <span class="topbar-title">Aérodrome de Gamba – FOGX · Juillet 2026</span>
+  <div class="topbar-actions">
+    <button class="btn ghost" id="toc-toggle" aria-controls="toc" aria-expanded="false">Sommaire</button>
+    <a class="btn primary" href="assets/pdf/FOGX_Rapport_Releve_Obstacles_Juillet2026.pdf" download>Télécharger le PDF</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="Piste 13/31 de l'aérodrome de Gamba vue depuis le seuil 13"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Rapport technique · DROING-ASSALA-FOGX-RPT-2026-001</p>
+    <h1>Relevé et caractérisation des obstacles<span>Aérodrome de Gamba – FOGX</span></h1>
+    <p class="lead">Mission d’actualisation de l’inventaire des obstacles par acquisition LiDAR aéroportée et imagerie photogrammétrique.</p>
+    <dl class="meta">
+      <div><dt>Client</dt><dd>ASSALA</dd></div>
+      <div><dt>Prestataire</dt><dd>Drone Inspect Gabon</dd></div>
+      <div><dt>Version</dt><dd>V0</dd></div>
+      <div><dt>Date</dt><dd>Juillet 2026</dd></div>
+    </dl>
+    <div class="hero-cta">
+      <a class="btn primary lg" href="#introduction">Lire le rapport</a>
+      <a class="btn light lg" href="assets/pdf/FOGX_Rapport_Releve_Obstacles_Juillet2026.pdf" download>Télécharger le PDF (3,9 Mo)</a>
+    </div>
+  </div>
+  <div class="runway-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</section>
+
+<section class="stats" aria-label="Chiffres clés">
+  <div class="stat"><b>39</b><span>obstacles inventoriés</span></div><div class="stat"><b>21</b><span>nouveaux obstacles</span></div><div class="stat"><b>10</b><span>obstacles de 2014 non retrouvés</span></div><div class="stat"><b>630 ha</b><span>couverts par le LiDAR</span></div><div class="stat"><b>1 802,9 m</b><span>entre seuils</span></div><div class="stat"><b>12/30</b><span>désignation calculée</span></div>
+</section>
+
+<div class="layout">
+  <nav class="toc" id="toc" aria-label="Sommaire">
+    <p class="toc-head">Sommaire</p>
+    <ol><li><a class="lvl1" href="#introduction"><span class="n">1</span>Introduction</a><ul><li><a href="#contexte-de-l-etude">1.1. Contexte de l’étude</a></li><li><a href="#objet-de-la-mission">1.2. Objet de la mission</a></li><li><a href="#objectifs-du-releve">1.3. Objectifs du relevé</a></li><li><a href="#aerodrome-de-gamba-fogx">1.4. Aérodrome de Gamba – FOGX</a></li><li><a href="#perimetre-et-emprise-de-l-etude">1.5. Périmètre et emprise de l’étude</a></li></ul></li><li><a class="lvl1" href="#referentiels-et-donnees-anterieures"><span class="n">2</span>Référentiels et données antérieures</a><ul><li><a href="#inventaire-de-2014">2.1. Inventaire de 2014</a></li><li><a href="#comparaison-des-deux-approches">2.2. Comparaison des deux approches</a></li></ul></li><li><a class="lvl1" href="#approche-methodologique-de-la-presente-etude"><span class="n">3</span>Approche méthodologique de la présente étude</a><ul><li><a href="#principe-general">3.1. Principe général</a></li><li><a href="#moyens-techniques-mobilises">3.2. Moyens techniques mobilisés</a></li><li><a href="#acquisition-lidar-et-photogrammetrique">3.3. Acquisition LiDAR et photogrammétrique</a></li><li><a href="#traitement-du-nuage-de-points">3.4. Traitement du nuage de points</a></li><li><a href="#produits-generes">3.5. Produits générés</a></li></ul></li><li><a class="lvl1" href="#referencement-geodesique"><span class="n">4</span>Référencement géodésique</a><ul><li><a href="#coordonnees-actualisees-de-l-aerodrome">4.1. Coordonnées actualisées de l’aérodrome</a></li><li><a href="#orientation-magnetique-et-designation-de-la-piste">4.2. Orientation magnétique et désignation de la piste</a></li></ul></li><li><a class="lvl1" href="#emprise-du-leve-et-couverture-de-la-vss"><span class="n">5</span>Emprise du levé et couverture de la VSS</a></li><li><a class="lvl1" href="#produits-cartographiques-et-modeles-altimetriques-generes"><span class="n">6</span>Produits cartographiques et modèles altimétriques générés</a><ul><li><a href="#orthophotographie-dom">6.1. Orthophotographie – DOM</a></li><li><a href="#modele-numerique-de-terrain-mnt">6.2. Modèle numérique de terrain – MNT</a></li><li><a href="#modele-numerique-de-surface-mns">6.3. Modèle numérique de surface – MNS</a></li><li><a href="#analyse-combinee-des-produits">6.4. Analyse combinée des produits</a></li></ul></li><li><a class="lvl1" href="#inventaire-general-des-obstacles"><span class="n">7</span>Inventaire général des obstacles</a><ul><li><a href="#methode-de-detection-et-de-verification">7.1. Méthode de détection et de vérification</a></li><li><a href="#statut-des-obstacles">7.2. Statut des obstacles</a></li><li><a href="#codification">7.3. Codification</a></li><li><a href="#inventaire-consolide">7.4. Inventaire consolidé</a></li></ul></li><li><a class="lvl1" href="#cartographie-generale-des-obstacles-dans-la-vss"><span class="n">8</span>Cartographie générale des obstacles dans la VSS</a></li><li><a class="lvl1" href="#fiches-individuelles-de-caracterisation-des-obstacles"><span class="n">9</span>Fiches individuelles de caractérisation des obstacles</a><ul><li><a href="#principe">9.1. Principe</a></li><li><a href="#contenu-d-une-fiche">9.2. Contenu d’une fiche</a></li><li><a href="#altitude-sommitale-et-hauteur">9.3. Altitude sommitale et hauteur</a></li><li><a href="#exemple-de-fiche">9.4. Exemple de fiche</a></li></ul></li><li><a class="lvl1" href="#comparaison-avec-l-inventaire-2014"><span class="n">10</span>Comparaison avec l’inventaire 2014</a></li><li><a class="lvl1" href="#pentes-longitudinales-de-la-piste"><span class="n">11</span>Pentes longitudinales de la piste</a><ul><li><a href="#methode">11.1. Méthode</a></li><li><a href="#pentes-calculees">11.2. Pentes calculées</a></li><li><a href="#lecture">11.3. Lecture</a></li></ul></li><li><a class="lvl1" href="#synthese-et-conclusions"><span class="n">12</span>Synthèse et conclusions</a></li><li><a class="lvl1" href="#recommandations"><span class="n">13</span>Recommandations</a><ul><li><a href="#engager-la-revision-complete-des-procedures-de-vol-aux-instr">13.1. Engager la révision complète des procédures de vol aux instruments</a></li><li><a href="#soumettre-la-renumerotation-13-31-en-12-30-a-l-autorite-et-c">13.2. Soumettre la renumérotation 13/31 en 12/30 à l’autorité et coordonner sa mise en service</a></li></ul></li><li><a class="lvl1" href="#annexes"><span class="n">·</span>Annexes</a><ul><li><a href="#annexe-c-parametres-geodesiques">Annexe C – Paramètres géodésiques</a></li><li><a href="#annexe-d-parametres-d-acquisition-lidar">Annexe D – Paramètres d’acquisition LiDAR</a></li><li><a href="#annexe-f-donnees-de-controle-gnss">Annexe F – Données de contrôle GNSS</a></li></ul></li></ol>
+    <a class="toc-pdf" href="assets/pdf/FOGX_Rapport_Releve_Obstacles_Juillet2026.pdf" download>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 3.3 3.3V3h2zM5 18h14v2H5z"/></svg>
+      Rapport complet (PDF)
+    </a>
+  </nav>
+
+  <main class="content">
+    <details class="doc-info">
+      <summary>Fiche de contrôle du document et sigles</summary>
+      <h3>Fiche de contrôle</h3>
+      <div class="tbl-scroll"><table>
+<colgroup>
+<col style="width: 20%"/>
+<col style="width: 16%"/>
+<col style="width: 23%"/>
+<col style="width: 20%"/>
+<col style="width: 20%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>Date</th>
+<th>Traitement et rédaction</th>
+<th>Vérification</th>
+<th>Approbation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>V0</td>
+<td>Juillet 2026</td>
+<td>Jean Julien MANFOUMBI</td>
+<td>Cédric DEBEURE</td>
+<td><p>Grégory DEBEURE</p>
+<p>J.J. MANFOUMBI</p></td>
+</tr>
+</tbody>
+</table></div>
+      <h3>Acronymes, sigles et abréviations</h3>
+      <div class="tbl-scroll"><table>
+<colgroup>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+<col style="width: 33%"/>
+</colgroup>
+<thead>
+<tr class="header">
+<th>Sigle</th>
+<th>Désignation anglaise</th>
+<th>Signification / usage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ARP</td>
+<td>Aerodrome Reference Point</td>
+<td>Point de référence de l’aérodrome</td>
+</tr>
+<tr class="even">
+<td>ASL</td>
+<td>Above Sea Level</td>
+<td>Altitude au-dessus du niveau moyen de la mer</td>
+</tr>
+<tr class="odd">
+<td>MNT (DTM)</td>
+<td>Digital Terrain Model</td>
+<td>Modèle numérique de terrain (sol nu)</td>
+</tr>
+<tr class="even">
+<td>MNS (DSM)</td>
+<td>Digital Surface Model</td>
+<td>Modèle numérique de surface (sommet des objets)</td>
+</tr>
+<tr class="odd">
+<td>ft</td>
+<td>Feet</td>
+<td>Pied (1 ft = 0,3048 m)</td>
+</tr>
+<tr class="even">
+<td>EGM2008</td>
+<td>Earth Gravitational Model 2008</td>
+<td>Modèle de géoïde, référence des altitudes</td>
+</tr>
+<tr class="odd">
+<td>DOM</td>
+<td>Digital Orthophoto Mosaic</td>
+<td>Orthophotographie (mosaïque orthorectifiée)</td>
+</tr>
+<tr class="even">
+<td>GNSS</td>
+<td>Global Navigation Satellite System</td>
+<td>Positionnement par satellites</td>
+</tr>
+<tr class="odd">
+<td>GCP</td>
+<td>Ground Control Point</td>
+<td>Point de contrôle au sol</td>
+</tr>
+<tr class="even">
+<td>LiDAR</td>
+<td>Light Detection and Ranging</td>
+<td>Télédétection laser</td>
+</tr>
+<tr class="odd">
+<td>RTK</td>
+<td>Real-Time Kinematic</td>
+<td>Positionnement cinématique temps réel</td>
+</tr>
+<tr class="even">
+<td>SRTM</td>
+<td>Shuttle Radar Topography Mission</td>
+<td>Données altimétriques radar satellitaires</td>
+</tr>
+<tr class="odd">
+<td>THR</td>
+<td>Threshold</td>
+<td>Seuil de piste</td>
+</tr>
+<tr class="even">
+<td>UTM</td>
+<td>Universal Transverse Mercator</td>
+<td>Projection cartographique UTM</td>
+</tr>
+<tr class="odd">
+<td>VSS</td>
+<td>Visual Segment Surface</td>
+<td>Surface du segment à vue</td>
+</tr>
+<tr class="even">
+<td>WGS 84</td>
+<td>World Geodetic System 1984</td>
+<td>Référentiel géodésique mondial</td>
+</tr>
+</tbody>
+</table></div>
+    </details>
+
+    <section class="chap" id="introduction"><header class="chap-head"><span class="kicker">Chapitre 1</span><h2 class="chap-title">Introduction</h2></header>
+<h3 id="contexte-de-l-etude">1.1. Contexte de l’étude</h3>
+<p>Pour le compte d’ASSALA, Drone Inspect Gabon a réalisé en juillet
+2026 un levé par drone (LiDAR et photogrammétrie) de l’aérodrome de
+Gamba (FOGX) et de ses abords, afin d’actualiser l’inventaire des
+obstacles.</p>
+<p>L’inventaire antérieur (2014) reposait principalement sur des modèles
+altimétriques satellitaires et des contrôles ponctuels. La présente
+étude s’appuie sur un nuage de points LiDAR dense : le sommet de chaque
+objet est mesuré directement et documenté individuellement.</p>
+<h3 id="objet-de-la-mission">1.2. Objet de la mission</h3>
+<p>Le rapport décrit l’acquisition, le traitement des données et la
+méthode de détection des obstacles. Il présente les produits
+cartographiques, le contrôle des obstacles de 2014, les nouveaux
+obstacles identifiés et leur position par rapport à la VSS.</p>
+<h3 id="objectifs-du-releve">1.3. Objectifs du relevé</h3>
+<ul>
+<li><p>Couvrir l’emprise d’étude de façon homogène (WGS 84 / UTM 32S,
+altitudes EGM2008) ;</p></li>
+<li><p>Produire l’orthophotographie (DOM), le MNT, le MNS et le nuage de
+points LiDAR 3D ;</p></li>
+<li><p>Contrôler les obstacles de l’inventaire 2014 ;</p></li>
+<li><p>Détecter les nouveaux obstacles dans la VSS ;</p></li>
+<li><p>Déterminer la position et l’altitude sommitale de chaque obstacle
+;</p></li>
+<li><p>Établir une fiche individuelle par obstacle ;</p></li>
+<li><p>Déterminer les pentes longitudinales de la piste entre les seuils
+13 et 31.</p></li>
+</ul>
+<h3 id="aerodrome-de-gamba-fogx">1.4. Aérodrome de Gamba – FOGX</h3>
+<p>La piste de l’aérodrome de Gamba (FOGX) est orientée 13/31. Ses
+caractéristiques et les coordonnées actualisées de l’ARP et des seuils
+sont données au § 4.1.</p>
+<h3 id="perimetre-et-emprise-de-l-etude">1.5. Périmètre et emprise de
+l’étude</h3>
+<p>Le levé couvre la piste et ses abords jusqu’à environ 4 km au-delà de
+chaque seuil, soit environ 630 ha. Cette emprise a été superposée à la
+VSS (figure 1). Deux obstacles de 2014 situés hors de l’emprise LiDAR
+(GX0915 et GX0917) sont repris avec leurs valeurs de 2014.</p>
+<figure class="fig"><a class="zoom" data-caption="Figure 1 – VSS (en rouge) et emprise d’acquisition LiDAR par drone (en bleu, 630 ha)" href="assets/img/full/fig-01.jpg"><img alt="Figure 1 – VSS (en rouge) et emprise d’acquisition LiDAR par drone (en bleu, 630 ha)" height="749" loading="lazy" src="assets/img/fig-01.jpg" width="892"/></a><figcaption>Figure 1 – VSS (en rouge) et emprise d’acquisition LiDAR par drone (en bleu, 630 ha)</figcaption></figure>
+</section><section class="chap" id="referentiels-et-donnees-anterieures"><header class="chap-head"><span class="kicker">Chapitre 2</span><h2 class="chap-title">Référentiels et données antérieures</h2></header>
+<h3 id="inventaire-de-2014">2.1. Inventaire de 2014</h3>
+<p>L’inventaire de 2014 sert de référence. Il recense les obstacles de
+la série GX0900 avec leurs coordonnées, leur altitude sommitale et leur
+nature.</p>
+<p>Il s’appuyait principalement sur des modèles altimétriques de type
+SRTM, dont l’incertitude verticale est de l’ordre de ± 16 m, complétés
+par le contrôle de certains obstacles sur le terrain.</p>
+<h3 id="comparaison-des-deux-approches">2.2. Comparaison des deux
+approches</h3>
+<figure class="tbl"><div class="tbl-scroll"><table>
+
+<thead>
+<tr>
+<th><strong>Critère</strong></th>
+<th><strong>Approche antérieure</strong></th>
+<th><strong>Présente étude</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source altimétrique</td>
+<td>Modèle satellitaire existant (SRTM)</td>
+<td>Acquisition LiDAR aéroportée</td>
+</tr>
+<tr>
+<td>Nature des données</td>
+<td>Modèle raster généralisé</td>
+<td>Nuage de points 3D dense</td>
+</tr>
+<tr>
+<td>Couverture</td>
+<td>Données existantes et contrôles ponctuels</td>
+<td>Acquisition continue de l’emprise étudiée</td>
+</tr>
+<tr>
+<td>Produits</td>
+<td>Liste d’obstacles</td>
+<td>DOM, MNT, MNS, nuage de points LiDAR</td>
+</tr>
+<tr>
+<td>Caractérisation</td>
+<td>Coordonnées et élévation</td>
+<td>WGS 84 / UTM 32S, altitude EGM2008, vues DOM et MNS, coupe LiDAR ou
+photo</td>
+</tr>
+<tr>
+<td>Traçabilité visuelle</td>
+<td>Limitée</td>
+<td>Fiche individuelle normalisée par obstacle</td>
+</tr>
+<tr>
+<td>Précision altimétrique</td>
+<td>± 16 m</td>
+<td>± 0,10 m</td>
+</tr>
+</tbody>
+</table></div></figure>
+</section><section class="chap" id="approche-methodologique-de-la-presente-etude"><header class="chap-head"><span class="kicker">Chapitre 3</span><h2 class="chap-title">Approche méthodologique de la présente étude</h2></header>
+<h3 id="principe-general">3.1. Principe général</h3>
+<p>Le levé combine LiDAR et imagerie aérienne sur toute l’emprise. Les
+données sont géoréférencées, contrôlées puis traitées pour produire les
+modèles d’analyse. Les obstacles sont détectés par lecture croisée du
+MNS, du nuage de points et du DOM.</p>
+<h3 id="moyens-techniques-mobilises">3.2. Moyens techniques
+mobilisés</h3>
+<p>Drone DJI Matrice 350 RTK équipé du capteur LiDAR DJI Zenmuse L2 ;
+station de base DJI D-RTK 2 et récepteur GNSS bifréquence ComNav T300
+pour le géoréférencement.</p>
+<h3 id="acquisition-lidar-et-photogrammetrique">3.3. Acquisition LiDAR
+et photogrammétrique</h3>
+<p>Les plans de vol assurent une couverture continue de la zone :
+environ 4 km au-delà des seuils 13 et 31, soit 630 ha. Le LiDAR décrit
+en 3D le sol et les objets ; l’imagerie fournit la texture nécessaire à
+leur identification.</p>
+<h3 id="traitement-du-nuage-de-points">3.4. Traitement du nuage de
+points</h3>
+<p>Le nuage de points est classé pour séparer le sol des objets en
+élévation. Cette classification sert à produire le MNT et le MNS, et à
+calculer la hauteur des obstacles (altitude du sommet – altitude du
+sol).</p>
+<h3 id="produits-generes">3.5. Produits générés</h3>
+<p>Les produits livrés sont l’orthophotographie (DOM), le modèle
+numérique de terrain (MNT), le modèle numérique de surface (MNS) et le
+nuage de points LiDAR classé.</p>
+</section><section class="chap" id="referencement-geodesique"><header class="chap-head"><span class="kicker">Chapitre 4</span><h2 class="chap-title">Référencement géodésique</h2></header>
+<p>Système de référence : <strong>WGS 84</strong> ; projection
+<strong>UTM zone 32 Sud</strong> (X = Est, Y = Nord).</p>
+<p>Altitudes : mètres au-dessus du niveau moyen de la mer (ASL), géoïde
+<strong>EGM2008</strong>, comme dans l’inventaire 2014. Les fiches les
+donnent aussi en pieds.</p>
+<p>L’<strong>ARP</strong> a été retrouvé sur le terrain à partir de ses
+coordonnées de 2014 (altitude de référence : <strong>9 m</strong>). Une
+station GNSS bifréquence y a été installée pour établir le référencement
+initial du levé et positionner les bases <strong>D-RTK 2</strong>
+(figure 2).</p>
+<figure class="fig"><a class="zoom" data-caption="Figure 2 – Station GNSS sur le point ARP de l’aérodrome de Gamba" href="assets/img/full/fig-02.png"><img alt="Figure 2 – Station GNSS sur le point ARP de l’aérodrome de Gamba" height="290" loading="lazy" src="assets/img/fig-02.png" width="283"/></a><figcaption>Figure 2 – Station GNSS sur le point ARP de l’aérodrome de Gamba</figcaption></figure>
+
+<p>L’ARP a ensuite servi de point de contrôle pendant toute
+l’acquisition. Après ajustement, son altitude est de 9,03 m.</p>
+<h3 id="coordonnees-actualisees-de-l-aerodrome">4.1. Coordonnées
+actualisées de l’aérodrome</h3>
+<p>Le levé de 2026 actualise la position de l’ARP et des seuils de
+piste. Ces valeurs peuvent servir de référence pour la mise à jour des
+procédures (RNAV notamment).</p>
+<blockquote>
+<p><strong>Correction des coordonnées de l’ARP et des seuils.</strong>
+Lors de la mission conjointe avec ASSALA (juillet 2026), il a été
+constaté que l’ARP et le seuil 13 publiés dans le rapport de 2014 sont
+décalés par rapport à l’axe de piste matérialisé par le marquage au sol,
+refait depuis par le client. À la demande du client, l’ARP et les seuils
+ont été recalculés à partir de ce marquage. Le seuil 31, absent du
+rapport de 2014, a été déterminé de la même manière. Écarts 2026 – 2014
+: ARP 0,45 m en plan (ΔX +0,22 m ; ΔY +0,40 m) ; seuil 13 0,29 m en plan
+(ΔX +0,11 m ; ΔY +0,26 m) et +0,55 m en altitude. Le détail figure en
+annexe F. Ces éléments permettent au client de retenir les coordonnées
+de 2026 ou de conserver celles de 2014.</p>
+</blockquote>
+<figure class="tbl"><div class="tbl-scroll"><table>
+
+<thead>
+<tr>
+<th><strong>Point</strong></th>
+<th><strong>Latitude WGS 84</strong></th>
+<th><strong>Longitude WGS 84</strong></th>
+<th><strong>X UTM 32S (m)</strong></th>
+<th><strong>Y UTM 32S (m)</strong></th>
+<th><strong>Altitude (EGM2008)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seuil 13 (THR 13)</td>
+<td>2°46'59.0684" S</td>
+<td>10°02'38.4155" E</td>
+<td>616041.870</td>
+<td>9692332.876</td>
+<td>8,39 m (28 ft)</td>
+</tr>
+<tr>
+<td>ARP</td>
+<td>2°47'14.8101" S</td>
+<td>10°03'03.0650" E</td>
+<td>616802.582</td>
+<td>9691848.792</td>
+<td>9,03 m (30 ft)</td>
+</tr>
+<tr>
+<td>Seuil 31 (THR 31)</td>
+<td>2°47'30.5459" S</td>
+<td>10°03'27.6853" E</td>
+<td>617562.387</td>
+<td>9691364.886</td>
+<td>8,66 m (28 ft)</td>
+</tr>
+</tbody>
+</table></div><figcaption>Tableau 1 – Coordonnées de l’ARP et des seuils de piste (WGS 84, UTM 32S, altitudes EGM2008)</figcaption></figure>
+
+<figure class="tbl"><div class="tbl-scroll"><table>
+
+<thead>
+<tr>
+<th><strong>Caractéristique</strong></th>
+<th><strong>Valeur</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Désignation actuelle (marquage)</td>
+<td>13 / 31</td>
+</tr>
+<tr>
+<td>Longueur entre seuils</td>
+<td>1 802,9 m (5 915 ft)</td>
+</tr>
+<tr>
+<td>Largeur de la piste</td>
+<td>30 m (98 ft) – mesurée : 29,97 m au THR 13, 30,11 m au THR 31</td>
+</tr>
+<tr>
+<td>Orientation vraie de l’axe de piste</td>
+<td>122,4° (piste 13) / 302,4° (piste 31)</td>
+</tr>
+<tr>
+<td>Orientation magnétique (QFU au 9 juillet 2026)</td>
+<td>124,0° (piste 13) / 304,0° (piste 31)</td>
+</tr>
+<tr>
+<td>Désignation calculée (Annexe 14, vol. I, § 5.2.2.4)</td>
+<td>12 / 30</td>
+</tr>
+<tr>
+<td>Altitude des seuils</td>
+<td>THR 13 : 8,39 m – THR 31 : 8,66 m</td>
+</tr>
+<tr>
+<td>Pente moyenne entre seuils</td>
+<td>0,015 % (montante vers le seuil 31)</td>
+</tr>
+</tbody>
+</table></div><figcaption>Tableau 2 – Caractéristiques de la piste (levé de juillet 2026)</figcaption></figure>
+
+<p>La longueur est la distance entre les deux seuils, ramenée au
+terrain.</p>
+<h3 id="orientation-magnetique-et-designation-de-la-piste">4.2.
+Orientation magnétique et désignation de la piste</h3>
+<p>L’orientation vraie de l’axe de piste a été déterminée par calcul
+géodésique inverse sur l’ellipsoïde WGS 84, à partir des coordonnées des
+deux seuils figurant au tableau 1. L’azimut vrai est de 122,4308° du
+seuil 13 vers le seuil 31 et de 302,4301° du seuil 31 vers le seuil
+13.</p>
+<p>Au 9 juillet 2026, le calculateur de la NOAA (modèle WMM-2025)
+indique, au point de référence de l’aérodrome de Gamba (ARP), situé à
+2,78744725° S et 10,05085139° E, une déclinaison magnétique de 1,59°
+Ouest, avec une incertitude de ± 0,33° et une variation annuelle de
+0,08° vers l’Est. Les seuils étant situés à environ 900 m de l’ARP,
+l’écart de déclinaison entre ces points est négligeable : la valeur
+calculée à l’ARP est retenue pour les deux sens de piste.</p>
+<p>L’azimut magnétique s’obtient en retranchant la déclinaison de
+l’azimut vrai, la déclinaison étant comptée positivement vers l’Est et
+négativement vers l’Ouest. Avec cette convention, la déclinaison vaut
+−1,59°.</p>
+<figure class="tbl"><div class="tbl-scroll"><table>
+
+<thead>
+<tr>
+<th><strong>Sens de piste</strong></th>
+<th><strong>Azimut vrai</strong></th>
+<th><strong>Calcul de l’azimut magnétique</strong></th>
+<th><strong>Azimut magnétique au dixième</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seuil 13 vers seuil 31</td>
+<td>122,4308°</td>
+<td>122,4308° − (−1,59°)</td>
+<td>124,0°</td>
+</tr>
+<tr>
+<td>Seuil 31 vers seuil 13</td>
+<td>302,4301°</td>
+<td>302,4301° − (−1,59°)</td>
+<td>304,0°</td>
+</tr>
+</tbody>
+</table></div><figcaption>Tableau 3 – Azimut magnétique de l’axe de piste au 9 juillet 2026</figcaption></figure>
+
+<p>Pour une piste unique, l’Annexe 14 de l’OACI, volume I (8e édition,
+juillet 2018), chapitre 5, § 5.2.2.4, prévoit que le numéro
+d’identification de piste est l’entier le plus proche du dixième de
+l’azimut magnétique de l’axe de piste, considéré dans le sens de
+l’approche. Ainsi, 124,0° correspond au numéro 12 (12,40 arrondi à 12)
+et 304,0° au numéro 30 (30,40 arrondi à 30). La désignation calculée est
+donc 12/30.</p>
+<p>Ce résultat ne dépend pas de l’incertitude du modèle. Avec ± 0,33°,
+les azimuts magnétiques restent compris entre 123,7° et 124,4° dans un
+sens et entre 303,7° et 304,4° dans le sens réciproque, soit en deçà des
+valeurs de 125° et 305° à partir desquelles l’arrondi conduirait à 13 et
+31. Une désignation 13/31 supposerait une déclinaison d’au moins 2,57°
+Ouest. L’inventaire de 2014 retenait une déclinaison de 3,2° Ouest
+(NOAA, octobre 2013). Avec cette valeur, l’orientation magnétique était
+d’environ 125,6° / 305,6°, ce qui correspondait à la désignation 13/31.
+La diminution de la déclinaison, de 3,2° Ouest à 1,59° Ouest, explique
+le changement de désignation calculée. La variation annuelle vers l’Est
+réduit en outre l’azimut magnétique d’environ 0,08° par an, ce qui
+éloigne progressivement la piste de cette limite.</p>
+<p>La désignation actuelle 13/31, relevée sur le marquage, ne correspond
+donc plus à l’orientation magnétique de la piste au 9 juillet 2026. Une
+renumérotation en 12/30 ne modifierait que l’identification des deux
+sens de piste, sans déplacer les seuils. La désignation 13/31 reste la
+référence en service tant qu’aucun changement n’a été approuvé et publié
+par l’autorité compétente. Les suites à donner à ce constat font l’objet
+de la recommandation 13.2.</p>
+</section><section class="chap" id="emprise-du-leve-et-couverture-de-la-vss"><header class="chap-head"><span class="kicker">Chapitre 5</span><h2 class="chap-title">Emprise du levé et couverture de la VSS</h2></header>
+<p>L’emprise couvre la piste, ses abords et les secteurs de la VSS à
+analyser (figure 1). Les vues DOM, MNT et MNS sont présentées sur la
+même emprise et, autant que possible, à la même échelle.</p>
+</section><section class="chap" id="produits-cartographiques-et-modeles-altimetriques-generes"><header class="chap-head"><span class="kicker">Chapitre 6</span><h2 class="chap-title">Produits cartographiques et modèles altimétriques générés</h2></header>
+<h3 id="orthophotographie-dom">6.1. Orthophotographie – DOM</h3>
+<p>Le DOM est une mosaïque continue d’images orthorectifiées. Il sert à
+identifier visuellement les routes, bâtiments, zones boisées et autres
+objets.</p>
+<figure class="fig"><a class="zoom" data-caption="Figure 3 – Orthophotographie (DOM) de l’aérodrome de Gamba" href="assets/img/full/fig-03.jpg"><img alt="Figure 3 – Orthophotographie (DOM) de l’aérodrome de Gamba" height="1322" loading="lazy" src="assets/img/fig-03.jpg" width="1800"/></a><figcaption>Figure 3 – Orthophotographie (DOM) de l’aérodrome de Gamba</figcaption></figure>
+
+<h3 id="modele-numerique-de-terrain-mnt">6.2. Modèle numérique de
+terrain – MNT</h3>
+<p>Le MNT représente le sol nu, obtenu à partir des points LiDAR classés
+« sol ». Il donne l’altitude du terrain au pied de chaque obstacle.</p>
+<figure class="fig"><a class="zoom" data-caption="Figure 4 – Modèle numérique de terrain (MNT)" href="assets/img/full/fig-04.jpg"><img alt="Figure 4 – Modèle numérique de terrain (MNT)" height="677" loading="lazy" src="assets/img/fig-04.jpg" width="901"/></a><figcaption>Figure 4 – Modèle numérique de terrain (MNT)</figcaption></figure>
+
+<h3 id="modele-numerique-de-surface-mns">6.3. Modèle numérique de
+surface – MNS</h3>
+<p>Le MNS représente l’altitude de la première surface rencontrée :
+végétation, bâtiments, mâts, pylônes. C’est le support principal de
+détection et de localisation des obstacles.</p>
+<figure class="fig"><a class="zoom" data-caption="Figure 5 – Modèle numérique de surface (MNS)" href="assets/img/full/fig-05.jpg"><img alt="Figure 5 – Modèle numérique de surface (MNS)" height="693" loading="lazy" src="assets/img/fig-05.jpg" width="922"/></a><figcaption>Figure 5 – Modèle numérique de surface (MNS)</figcaption></figure>
+
+<h3 id="analyse-combinee-des-produits">6.4. Analyse combinée des
+produits</h3>
+<p>Aucune couche n’est exploitée seule : le MNS est confronté au nuage
+de points 3D et au DOM. Cette lecture croisée permet de localiser le
+sommet, d’identifier la nature de l’objet et de documenter son
+environnement.</p>
+</section><section class="chap" id="inventaire-general-des-obstacles"><header class="chap-head"><span class="kicker">Chapitre 7</span><h2 class="chap-title">Inventaire général des obstacles</h2></header>
+<h3 id="methode-de-detection-et-de-verification">7.1. Méthode de
+détection et de vérification</h3>
+<p>Les obstacles de 2014 sont d’abord replacés à partir de leurs
+coordonnées, puis contrôlés dans les données actuelles. En parallèle,
+l’analyse du MNS et du nuage de points permet d’identifier les nouveaux
+obstacles.</p>
+<h3 id="statut-des-obstacles">7.2. Statut des obstacles</h3>
+<p>Chaque obstacle reçoit l’un des statuts suivants :</p>
+<ul>
+<li><p><strong>Ancien – inchangé</strong> : obstacle de 2014 retrouvé,
+sans évolution d’altitude ;</p></li>
+<li><p><strong>Ancien – hauteur modifiée</strong> : obstacle de 2014
+retrouvé dont l’altitude a évolué (végétation) ;</p></li>
+<li><p><strong>Nouveau</strong> : obstacle absent de l’inventaire 2014
+;</p></li>
+<li><p><strong>Non retrouvé</strong> : obstacle de 2014 disparu ou
+nettement plus bas (végétation abattue). Il n’est pas repris dans
+l’inventaire consolidé (§ 10).</p></li>
+</ul>
+<h3 id="codification">7.3. Codification</h3>
+<p>Les identifiants de 2014 (série GX0900) sont conservés pour la
+traçabilité. Les nouveaux obstacles sont numérotés GX-N001, GX-N002,
+etc. Le numéro GX-N010 n’est pas attribué : l’objet correspondant s’est
+révélé être l’obstacle GX0927 (mât NDB).</p>
+<h3 id="inventaire-consolide">7.4. Inventaire consolidé</h3>
+<p>L’inventaire consolidé compte 39 obstacles : 18 obstacles de 2014
+retrouvés (14 inchangés, 4 dont la hauteur a évolué) et 21 nouveaux
+obstacles. Parmi les obstacles inchangés, les antennes GX0915 et GX0917,
+situées hors de l’emprise LiDAR, sont reprises avec leurs valeurs de
+2014. Par type : 24 arbres ou groupes d’arbres, 8 projecteurs du stade,
+5 antennes, 1 tour et 1 mât NDB. Les altitudes sommitales vont de 20,7 m
+à 102,2 m.</p>
+<figure class="tbl inventaire" id="inventaire"><div class="tbl-tools"><input aria-label="Rechercher un obstacle" id="inv-search" placeholder="Rechercher un obstacle (ex. GX0915, arbre, antenne)…" type="search"/><div aria-label="Filtrer par statut" class="chips" role="group"><button class="chip active" data-f="">Tous</button><button class="chip" data-f="inchange">Inchangés</button><button class="chip" data-f="modifie">Hauteur modifiée</button><button class="chip" data-f="nouveau">Nouveaux</button></div><span id="inv-count"></span></div><div class="tbl-scroll"><table>
+
+<thead>
+<tr>
+<th><strong>ID</strong></th>
+<th><strong>Type</strong></th>
+<th><strong>Statut</strong></th>
+<th><strong>Latitude WGS 84</strong></th>
+<th><strong>Longitude WGS 84</strong></th>
+<th><strong>X UTM 32S</strong></th>
+<th><strong>Y UTM 32S</strong></th>
+<th><strong>Alt. sommet (m)</strong></th>
+<th><strong>Alt. sommet (ft)</strong></th>
+<th><strong>Hauteur (m)</strong></th>
+<th><strong>Alt. sol (m)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr data-statut="modifie">
+<td class="id">GX0901</td>
+<td>Arbre</td>
+<td><span class="badge modifie">Hauteur modifiée</span></td>
+<td>2°48'10.1000" S</td>
+<td>10°04'31.6280" E</td>
+<td>619535.739</td>
+<td>9690148.430</td>
+<td>54,10</td>
+<td>177</td>
+<td>46,67</td>
+<td>7,43</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0905</td>
+<td>Projecteur du stade</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°46'41.8500" S</td>
+<td>10°02'23.7970" E</td>
+<td>615590.935</td>
+<td>9692862.027</td>
+<td>21,70</td>
+<td>71</td>
+<td>14,40</td>
+<td>7,30</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0906</td>
+<td>Projecteur du stade</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°46'42.7990" S</td>
+<td>10°02'23.7930" E</td>
+<td>615590.786</td>
+<td>9692832.885</td>
+<td>21,90</td>
+<td>72</td>
+<td>14,40</td>
+<td>7,50</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0907</td>
+<td>Projecteur du stade</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°46'43.7400" S</td>
+<td>10°02'23.7900" E</td>
+<td>615590.668</td>
+<td>9692803.988</td>
+<td>22,00</td>
+<td>72</td>
+<td>14,33</td>
+<td>7,67</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0908</td>
+<td>Projecteur du stade</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°46'44.6800" S</td>
+<td>10°02'23.8020" E</td>
+<td>615591.013</td>
+<td>9692775.121</td>
+<td>22,20</td>
+<td>73</td>
+<td>14,46</td>
+<td>7,74</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0909</td>
+<td>Projecteur du stade</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°46'41.8450" S</td>
+<td>10°02'21.4540" E</td>
+<td>615518.587</td>
+<td>9692862.244</td>
+<td>21,10</td>
+<td>69</td>
+<td>13,34</td>
+<td>7,76</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0910</td>
+<td>Projecteur du stade</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°46'42.7800" S</td>
+<td>10°02'21.4550" E</td>
+<td>615518.592</td>
+<td>9692833.532</td>
+<td>22,20</td>
+<td>73</td>
+<td>14,30</td>
+<td>7,90</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0911</td>
+<td>Projecteur du stade</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°46'43.7200" S</td>
+<td>10°02'21.4560" E</td>
+<td>615518.598</td>
+<td>9692804.665</td>
+<td>22,40</td>
+<td>73</td>
+<td>14,35</td>
+<td>8,05</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0912</td>
+<td>Projecteur du stade</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°46'44.6850" S</td>
+<td>10°02'21.4600" E</td>
+<td>615518.695</td>
+<td>9692775.032</td>
+<td>22,70</td>
+<td>74</td>
+<td>14,58</td>
+<td>8,12</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0913</td>
+<td>Antenne</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°46'31.6050" S</td>
+<td>10°02'18.1540" E</td>
+<td>615416.963</td>
+<td>9693176.789</td>
+<td>46,40</td>
+<td>152</td>
+<td>37,74</td>
+<td>8,66</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0914</td>
+<td>Antenne</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°44'45.7350" S</td>
+<td>10°01'24.0870" E</td>
+<td>613750.241</td>
+<td>9696429.344</td>
+<td>100,70</td>
+<td>330</td>
+<td>83,20</td>
+<td>17,50</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0915</td>
+<td>Antenne</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°44'31.0400" S</td>
+<td>10°00'55.5370" E</td>
+<td>612869.019</td>
+<td>9696881.354</td>
+<td>102,20</td>
+<td>335</td>
+<td>79,20</td>
+<td>23,00</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0917</td>
+<td>Antenne</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°46'36.0500" S</td>
+<td>10°01'02.2900" E</td>
+<td>613074.266</td>
+<td>9693042.326</td>
+<td>87,50</td>
+<td>287</td>
+<td>79,50</td>
+<td>8,00</td>
+</tr>
+<tr data-statut="modifie">
+<td class="id">GX0918</td>
+<td>Arbre</td>
+<td><span class="badge modifie">Hauteur modifiée</span></td>
+<td>2°46'35.5000" S</td>
+<td>10°02'03.8050" E</td>
+<td>614973.779</td>
+<td>9693057.568</td>
+<td>43,10</td>
+<td>141</td>
+<td>39,20</td>
+<td>3,90</td>
+</tr>
+<tr data-statut="modifie">
+<td class="id">GX0923</td>
+<td>Arbre</td>
+<td><span class="badge modifie">Hauteur modifiée</span></td>
+<td>2°47'02.2600" S</td>
+<td>10°02'31.8280" E</td>
+<td>615838.369</td>
+<td>9692235.046</td>
+<td>31,87</td>
+<td>105</td>
+<td>25,30</td>
+<td>6,57</td>
+</tr>
+<tr data-statut="modifie">
+<td class="id">GX0924</td>
+<td>Arbre</td>
+<td><span class="badge modifie">Hauteur modifiée</span></td>
+<td>2°47'02.9500" S</td>
+<td>10°02'32.7520" E</td>
+<td>615866.882</td>
+<td>9692213.832</td>
+<td>29,79</td>
+<td>98</td>
+<td>23,39</td>
+<td>6,40</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0926</td>
+<td>Tour</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°47'08.6700" S</td>
+<td>10°02'47.2220" E</td>
+<td>616313.540</td>
+<td>9692037.783</td>
+<td>20,70</td>
+<td>68</td>
+<td>12,60</td>
+<td>8,10</td>
+</tr>
+<tr data-statut="inchange">
+<td class="id">GX0927</td>
+<td>Mât NDB</td>
+<td><span class="badge inchange">Inchangé</span></td>
+<td>2°48'19.7218" S</td>
+<td>10°04'42.1021" E</td>
+<td>619858.891</td>
+<td>9689852.657</td>
+<td>49,70</td>
+<td>163</td>
+<td>43,35</td>
+<td>6,35</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N001</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°47'34.3125" S</td>
+<td>10°03'24.8078" E</td>
+<td>617473.431</td>
+<td>9691249.297</td>
+<td>44,61</td>
+<td>146</td>
+<td>37,84</td>
+<td>6,77</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N002</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°47'28.0265" S</td>
+<td>10°03'34.2220" E</td>
+<td>617764.301</td>
+<td>9691442.071</td>
+<td>41,12</td>
+<td>135</td>
+<td>34,35</td>
+<td>6,77</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N003</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°47'29.5154" S</td>
+<td>10°03'38.1488" E</td>
+<td>617885.514</td>
+<td>9691396.239</td>
+<td>43,66</td>
+<td>143</td>
+<td>36,06</td>
+<td>7,60</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N004</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°47'28.8684" S</td>
+<td>10°03'36.2415" E</td>
+<td>617826.639</td>
+<td>9691416.162</td>
+<td>43,66</td>
+<td>143</td>
+<td>36,21</td>
+<td>7,45</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N005</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°47'40.6103" S</td>
+<td>10°03'31.5703" E</td>
+<td>617682.074</td>
+<td>9691055.712</td>
+<td>48,32</td>
+<td>159</td>
+<td>41,19</td>
+<td>7,13</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N006</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°47'48.2383" S</td>
+<td>10°03'40.5877" E</td>
+<td>617960.306</td>
+<td>9690821.214</td>
+<td>44,50</td>
+<td>146</td>
+<td>37,08</td>
+<td>7,42</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N007</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°47'50.9450" S</td>
+<td>10°03'44.2227" E</td>
+<td>618072.473</td>
+<td>9690737.994</td>
+<td>49,07</td>
+<td>161</td>
+<td>41,35</td>
+<td>7,72</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N008</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°48'10.4502" S</td>
+<td>10°04'34.8664" E</td>
+<td>619635.726</td>
+<td>9690137.583</td>
+<td>50,58</td>
+<td>166</td>
+<td>43,12</td>
+<td>7,46</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N009</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°48'02.2291" S</td>
+<td>10°04'23.1937" E</td>
+<td>619275.522</td>
+<td>9690390.375</td>
+<td>44,20</td>
+<td>145</td>
+<td>36,60</td>
+<td>7,60</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N011</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°47'23.6885" S</td>
+<td>10°03'27.9307" E</td>
+<td>617570.155</td>
+<td>9691575.460</td>
+<td>46,10</td>
+<td>151</td>
+<td>40,20</td>
+<td>5,90</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N012</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°47'22.5794" S</td>
+<td>10°03'26.2849" E</td>
+<td>617519.365</td>
+<td>9691609.566</td>
+<td>44,60</td>
+<td>146</td>
+<td>39,20</td>
+<td>5,40</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N013</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°47'20.0604" S</td>
+<td>10°03'22.5828" E</td>
+<td>617405.120</td>
+<td>9691687.024</td>
+<td>43,40</td>
+<td>142</td>
+<td>38,50</td>
+<td>4,90</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N014</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°47'05.0959" S</td>
+<td>10°02'57.0622" E</td>
+<td>616617.489</td>
+<td>9692147.267</td>
+<td>39,90</td>
+<td>131</td>
+<td>33,75</td>
+<td>6,15</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N015</td>
+<td>Antenne</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°46'56.1910" S</td>
+<td>10°00'57.3823" E</td>
+<td>612922.190</td>
+<td>9692423.960</td>
+<td>75,50</td>
+<td>248</td>
+<td>67,50</td>
+<td>8,00</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N016</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°46'37.8088" S</td>
+<td>10°02'04.5349" E</td>
+<td>614996.257</td>
+<td>9692986.649</td>
+<td>41,50</td>
+<td>136</td>
+<td>36,65</td>
+<td>4,85</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N017</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°46'29.0550" S</td>
+<td>10°01'53.6249" E</td>
+<td>614659.605</td>
+<td>9693255.759</td>
+<td>47,40</td>
+<td>156</td>
+<td>41,50</td>
+<td>5,90</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N018</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°46'23.3292" S</td>
+<td>10°01'41.1186" E</td>
+<td>614273.578</td>
+<td>9693431.925</td>
+<td>58,70</td>
+<td>193</td>
+<td>52,38</td>
+<td>6,32</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N019</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°46'04.5511" S</td>
+<td>10°01'23.4673" E</td>
+<td>613729.025</td>
+<td>9694009.043</td>
+<td>43,34</td>
+<td>142</td>
+<td>34,84</td>
+<td>8,50</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N020</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°46'47.9423" S</td>
+<td>10°02'11.1979" E</td>
+<td>615201.727</td>
+<td>9692675.283</td>
+<td>30,85</td>
+<td>101</td>
+<td>26,45</td>
+<td>4,40</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N021</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°46'57.7799" S</td>
+<td>10°02'21.4250" E</td>
+<td>615517.262</td>
+<td>9692372.907</td>
+<td>36,00</td>
+<td>118</td>
+<td>31,05</td>
+<td>4,95</td>
+</tr>
+<tr data-statut="nouveau">
+<td class="id">GX-N022</td>
+<td>Arbre</td>
+<td><span class="badge nouveau">Nouveau</span></td>
+<td>2°47'06.5726" S</td>
+<td>10°02'41.8471" E</td>
+<td>616147.627</td>
+<td>9692102.339</td>
+<td>31,30</td>
+<td>103</td>
+<td>24,20</td>
+<td>7,10</td>
+</tr>
+</tbody>
+</table></div><figcaption>Tableau 4 – Inventaire consolidé des obstacles (latitude et longitude calculées à partir de X et Y)</figcaption></figure>
+
+</section><section class="chap" id="cartographie-generale-des-obstacles-dans-la-vss"><header class="chap-head"><span class="kicker">Chapitre 8</span><h2 class="chap-title">Cartographie générale des obstacles dans la VSS</h2></header>
+<p>Les obstacles sont reportés sur trois plans d’ensemble :
+orthophotographie (plan E-1), MNS (plan E-2) et MNT (plan E-3), avec le
+même identifiant que dans l’inventaire. Deux symboles sont utilisés :
+obstacle lumineux (antennes, mâts, projecteurs, tour) et obstacle non
+lumineux (arbres et groupes d’arbres). Les plans sont fournis à part au
+format A4 paysage (PDF).</p>
+<div class="plans"><figure class="fig"><a class="zoom" data-caption="Plan E-1 – Cartographie des obstacles sur orthophotographie (DOM) – DROING-ASSALA-FOGX-PLN-2026-001" href="assets/img/full/fig-06.jpg"><img alt="Plan E-1 – Cartographie des obstacles sur orthophotographie (DOM) – DROING-ASSALA-FOGX-PLN-2026-001" height="2547" loading="lazy" src="assets/img/fig-06.jpg" width="1800"/></a><figcaption>Plan E-1 – Cartographie des obstacles sur orthophotographie (DOM) – DROING-ASSALA-FOGX-PLN-2026-001</figcaption></figure><figure class="fig"><a class="zoom" data-caption="Plan E-2 – Cartographie des obstacles sur modèle numérique de surface (MNS) – DROING-ASSALA-FOGX-PLN-2026-002" href="assets/img/full/fig-07.jpg"><img alt="Plan E-2 – Cartographie des obstacles sur modèle numérique de surface (MNS) – DROING-ASSALA-FOGX-PLN-2026-002" height="2547" loading="lazy" src="assets/img/fig-07.jpg" width="1800"/></a><figcaption>Plan E-2 – Cartographie des obstacles sur modèle numérique de surface (MNS) – DROING-ASSALA-FOGX-PLN-2026-002</figcaption></figure><figure class="fig"><a class="zoom" data-caption="Plan E-3 – Cartographie des obstacles sur modèle numérique de terrain (MNT) – DROING-ASSALA-FOGX-PLN-2026-003" href="assets/img/full/fig-08.jpg"><img alt="Plan E-3 – Cartographie des obstacles sur modèle numérique de terrain (MNT) – DROING-ASSALA-FOGX-PLN-2026-003" height="2547" loading="lazy" src="assets/img/fig-08.jpg" width="1800"/></a><figcaption>Plan E-3 – Cartographie des obstacles sur modèle numérique de terrain (MNT) – DROING-ASSALA-FOGX-PLN-2026-003</figcaption></figure></div>
+
+
+
+
+
+</section><section class="chap" id="fiches-individuelles-de-caracterisation-des-obstacles"><header class="chap-head"><span class="kicker">Chapitre 9</span><h2 class="chap-title">Fiches individuelles de caractérisation des obstacles</h2></header>
+<h3 id="principe">9.1. Principe</h3>
+<p>Chaque obstacle de l’inventaire consolidé fait l’objet d’une fiche
+d’une page (39 fiches, annexe G). Les obstacles non retrouvés n’ont pas
+de fiche ; ils sont traités au § 10.</p>
+<h3 id="contenu-d-une-fiche">9.2. Contenu d’une fiche</h3>
+<p>Chaque fiche donne l’identifiant et le statut, les coordonnées WGS 84
+et UTM 32S, l’altitude du sommet (en m et en ft), l’altitude du sol, la
+hauteur de l’obstacle, son type et la comparaison avec 2014.</p>
+<p>Elle présente quatre vues de localisation (DOM et MNS, vue générale
+et vue rapprochée) et une photographie de terrain ou une coupe du nuage
+de points. Le sommet y est repéré avec son altitude ; les coordonnées
+affichées sont celles de l’inventaire.</p>
+<h3 id="altitude-sommitale-et-hauteur">9.3. Altitude sommitale et
+hauteur</h3>
+<figure class="fig"><a class="zoom" data-caption="Figure 6 – Projecteur du stade GX0909 dans le nuage de points : couleurs réelles (à gauche) et colorisation par altitude (à droite)" href="assets/img/full/fig-09.jpg"><img alt="Figure 6 – Projecteur du stade GX0909 dans le nuage de points : couleurs réelles (à gauche) et colorisation par altitude (à droite)" height="655" loading="lazy" src="assets/img/fig-09.jpg" width="1800"/></a><figcaption>Figure 6 – Projecteur du stade GX0909 dans le nuage de points : couleurs réelles (à gauche) et colorisation par altitude (à droite)</figcaption></figure>
+
+<p>Le point sommital est pointé dans le nuage de points ; l’encadré
+reprend les coordonnées X, Y, Z de l’inventaire. Le Z affiché est
+l’altitude du sommet, pas la hauteur de l’obstacle. La hauteur se
+calcule par différence avec l’altitude du sol au pied : H = Z sommet – Z
+sol, soit ici 21,10 – 7,76 = 13,34 m.</p>
+<h3 id="exemple-de-fiche">9.4. Exemple de fiche</h3>
+<figure class="fig"><a class="zoom" data-caption="Figure 7 – Fiche de l’obstacle GX0913 (antenne)" href="assets/img/full/fig-10.jpg"><img alt="Figure 7 – Fiche de l’obstacle GX0913 (antenne)" height="1684" loading="lazy" src="assets/img/fig-10.jpg" width="1191"/></a><figcaption>Figure 7 – Fiche de l’obstacle GX0913 (antenne)</figcaption></figure>
+
+</section><section class="chap" id="comparaison-avec-l-inventaire-2014"><header class="chap-head"><span class="kicker">Chapitre 10</span><h2 class="chap-title">Comparaison avec l’inventaire 2014</h2></header>
+<p>La comparaison avec l’inventaire 2014 donne le bilan suivant :</p>
+<ul>
+<li><p><strong>18 obstacles retrouvés</strong> : 14 inchangés (8
+projecteurs du stade, 4 antennes, la tour et le mât NDB) et 4 arbres
+dont la hauteur a évolué (GX0901, GX0918, GX0923, GX0924). Les antennes
+GX0915 et GX0917, situées hors de l’emprise LiDAR, sont reprises avec
+leurs valeurs de 2014 ;</p></li>
+<li><p><strong>2 antennes disparues</strong> : GX0916 et GX0925
+;</p></li>
+<li><p><strong>8 arbres non retrouvés</strong> (GX0900, GX0902 à GX0904,
+GX0919 à GX0922) : à leur emplacement, le point le plus haut relevé en
+2026 n’atteint plus que 7 à 21 m d’altitude, contre 31 à 55 m en 2014,
+ce qui indique une végétation abattue ou défrichée ;</p></li>
+<li><p><strong>21 nouveaux obstacles</strong> : 20 arbres ou groupes
+d’arbres et 1 antenne (GX-N015).</p></li>
+</ul>
+<p>Pour les obstacles artificiels, l’altitude est comparée à celle de
+2014. Pour la végétation, aucun écart chiffré n’est retenu : le sommet
+relevé en 2026 peut appartenir à un autre arbre du même massif. La fiche
+indique seulement la correspondance avec la zone de 2014.</p>
+</section><section class="chap" id="pentes-longitudinales-de-la-piste"><header class="chap-head"><span class="kicker">Chapitre 11</span><h2 class="chap-title">Pentes longitudinales de la piste</h2></header>
+<h3 id="methode">11.1. Méthode</h3>
+<p>Les pentes sont calculées entre les trois points levés sur l’axe de
+piste : seuil 13, ARP et seuil 31 (coordonnées et altitudes au tableau
+1, § 4.1). Les distances sont des distances au sol (distances UTM
+corrigées du facteur d’échelle). Pente = dénivelée / distance.</p>
+<h3 id="pentes-calculees">11.2. Pentes calculées</h3>
+<p>Le tableau 5 donne la pente de l’ARP vers chaque seuil et la pente
+générale de la piste.</p>
+<figure class="tbl"><div class="tbl-scroll"><table>
+
+<thead>
+<tr>
+<th><strong>Tronçon</strong></th>
+<th><strong>Distance au sol (m)</strong></th>
+<th><strong>Altitude départ → arrivée (m)</strong></th>
+<th><strong>Dénivelée (m)</strong></th>
+<th><strong>Pente</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Seuil 13 → ARP</td>
+<td>901,9</td>
+<td>8,39 → 9,03</td>
+<td>+0,64</td>
+<td>+0,071 %</td>
+</tr>
+<tr>
+<td>ARP → seuil 31</td>
+<td>901,0</td>
+<td>9,03 → 8,66</td>
+<td>−0,37</td>
+<td>−0,041 %</td>
+</tr>
+<tr>
+<td>Seuil 13 → seuil 31 (pente générale)</td>
+<td>1 802,9</td>
+<td>8,39 → 8,66</td>
+<td>+0,27</td>
+<td>+0,015 %</td>
+</tr>
+</tbody>
+</table></div><figcaption>Tableau 5 – Pentes longitudinales de la piste 13/31 (altitudes EGM2008)</figcaption></figure>
+
+<figure class="fig"><a class="zoom" data-caption="Figure 8 – Croquis des pentes de la piste entre le seuil 13, l’ARP et le seuil 31 (échelle verticale exagérée)" href="assets/img/full/fig-11.png"><img alt="Figure 8 – Croquis des pentes de la piste entre le seuil 13, l’ARP et le seuil 31 (échelle verticale exagérée)" height="840" loading="lazy" src="assets/img/fig-11.png" width="1800"/></a><figcaption>Figure 8 – Croquis des pentes de la piste entre le seuil 13, l’ARP et le seuil 31 (échelle verticale exagérée)</figcaption></figure>
+
+<h3 id="lecture">11.3. Lecture</h3>
+<p>La piste est quasi horizontale. L’altitude monte de 0,64 m du seuil
+13 à l’ARP (+0,071 %), puis descend de 0,37 m de l’ARP au seuil 31
+(−0,041 %) : l’ARP, au milieu de la piste, en est le point le plus haut
+des trois. Sur toute la longueur, la pente générale est de +0,015 %
+(+0,27 m du seuil 13 au seuil 31).</p>
+<p>Ces pentes sont des valeurs moyennes entre trois points ; elles ne
+décrivent pas les variations locales entre ces points. Un profil continu
+peut être extrait du MNT livré si le concepteur de procédures en a
+besoin.</p>
+</section><section class="chap" id="synthese-et-conclusions"><header class="chap-head"><span class="kicker">Chapitre 12</span><h2 class="chap-title">Synthèse et conclusions</h2></header>
+<p>Le levé LiDAR et photogrammétrique de juillet 2026 fournit une base
+3D complète de l’aérodrome de Gamba et de la VSS : orthophotographie,
+MNT, MNS et nuage de points.</p>
+<p>L’inventaire consolidé compte 39 obstacles : 18 obstacles de 2014
+retrouvés et 21 nouveaux. Les antennes GX0915 et GX0917, situées hors de
+l’emprise LiDAR, sont reprises avec leurs valeurs de 2014. Les plus
+élevés sont les antennes GX0915 (102,2 m) et GX0914 (100,7 m). Dix
+obstacles de 2014 ne sont plus présents (2 antennes, 8 arbres). Chaque
+obstacle retenu dispose d’une fiche avec ses coordonnées, son altitude
+et ses vues de localisation.</p>
+<p>Le présent document constitue le relevé (survey) des obstacles.
+L’analyse des obstacles vis-à-vis des surfaces de protection (VSS) et la
+conception des procédures RNAV relèvent du concepteur de procédures, qui
+exploitera cet inventaire et les modèles livrés.</p>
+<p>Le levé établit également l’orientation magnétique de l’axe de piste
+à 124,0° / 304,0° au 9 juillet 2026. La désignation calculée selon
+l’Annexe 14 est 12/30, alors que la désignation actuelle relevée sur le
+marquage est 13/31 (§ 4.2).</p>
+<p>Les recommandations qui découlent de ces constats sont présentées au
+chapitre 13.</p>
+</section><section class="chap" id="recommandations"><header class="chap-head"><span class="kicker">Chapitre 13</span><h2 class="chap-title">Recommandations</h2></header>
+<h3 id="engager-la-revision-complete-des-procedures-de-vol-aux-instr">13.1.
+Engager la révision complète des procédures de vol aux instruments</h3>
+<p>Drone Inspect Gabon recommande à ASSALA d’engager, en coordination
+avec l’ANAC du Gabon, la révision de l’ensemble des procédures de vol
+aux instruments de l’aérodrome de Gamba, et de confier à un organisme de
+conception de procédures la reprise complète de l’étude des deux
+approches RNAV (GNSS) historiquement identifiées RWY 13 et RWY 31.</p>
+<p>Le précédent inventaire d’obstacles versé au dossier date de 2014. Il
+convient de confirmer auprès de l’exploitant et de l’autorité les
+versions approuvées des procédures, leur statut et la date de leur
+dernière revue.</p>
+<p>L’Annexe 11 de l’OACI, appendice 7, fixe à cinq ans l’intervalle
+maximal entre deux revues périodiques des procédures de vol aux
+instruments. Cette revue comprend notamment la vérification du maintien
+du franchissement des obstacles. À Gamba, la recommandation de reprendre
+l’étude complète s’appuie en outre sur les évolutions constatées entre
+les inventaires de 2014 et de 2026 (§ 10) :</p>
+<figure class="tbl"><div class="tbl-scroll"><table>
+
+<thead>
+<tr>
+<th><strong>Constat</strong></th>
+<th><strong>Éléments documentés</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deux antennes disparues</td>
+<td>Les antennes GX0916 et GX0925, recensées en 2014, ne sont plus
+présentes en 2026.</td>
+</tr>
+<tr>
+<td>Évolution de la végétation</td>
+<td>Quatre arbres sont classés « hauteur modifiée » : GX0901, GX0918,
+GX0923 et GX0924. À huit autres emplacements, les arbres inventoriés en
+2014 n’ont pas été retrouvés : le point le plus haut relevé en 2026 y
+atteint 7 à 21 m d’altitude, contre 31 à 55 m en 2014. Dans un même
+massif, le sommet relevé peut appartenir à un autre arbre.</td>
+</tr>
+<tr>
+<td>21 obstacles nouvellement recensés</td>
+<td>20 arbres ou groupes d’arbres et une antenne (GX-N015), absents de
+l’inventaire 2014. Leur date d’apparition est inconnue.</td>
+</tr>
+<tr>
+<td>Deux antennes hors emprise LiDAR</td>
+<td>GX0915 et GX0917, classées « inchangé », sont situées hors de
+l’emprise LiDAR et reprises avec leurs valeurs de 2014.</td>
+</tr>
+</tbody>
+</table></div><figcaption>Tableau 6 – Évolutions de l’inventaire des obstacles entre 2014 et 2026</figcaption></figure>
+
+<p>Le levé LiDAR de juillet 2026 couvre environ 630 ha et s’étend
+jusqu’à environ 4 km au-delà de chaque seuil. Il fournit les données
+nécessaires à une nouvelle analyse des obstacles dans cette emprise.</p>
+<p>Les antennes GX0915 et GX0917 sont situées hors de l’emprise LiDAR ;
+leurs valeurs proviennent de l’inventaire 2014. Le concepteur devra en
+tenir compte, en particulier pour GX0915 : avec une altitude sommitale
+de 102,2 m (335 ft), soit 79,2 m au-dessus du sol, c’est l’obstacle le
+plus élevé de l’inventaire.</p>
+<p>Le concepteur devra réévaluer la VSS dans les deux sens de piste et
+examiner tous les segments de chaque approche, y compris les approches
+interrompues et les attentes associées. Il lui appartiendra de
+déterminer les données complémentaires nécessaires au-delà de l’emprise
+LiDAR, d’identifier les obstacles déterminants et de recalculer les
+marges ainsi que les altitudes et hauteurs de franchissement d’obstacles
+(OCA/H). Cette étude établira si des obstacles pénètrent la VSS et
+quelles modifications doivent être apportées aux trajectoires ou aux
+minima.</p>
+<p>Pour éviter deux amendements successifs, il est recommandé de
+concevoir et de publier les procédures révisées directement sous la
+désignation de piste retenue à l’issue de la recommandation 13.2, à la
+même date de prise d’effet.</p>
+<h3 id="soumettre-la-renumerotation-13-31-en-12-30-a-l-autorite-et-c">13.2.
+Soumettre la renumérotation 13/31 en 12/30 à l’autorité et coordonner sa
+mise en service</h3>
+<p>Drone Inspect Gabon recommande à ASSALA de soumettre à l’ANAC du
+Gabon, pour examen et approbation, le changement de désignation de la
+piste de 13/31 en 12/30. Le dossier de demande comprendra les
+coordonnées WGS 84 des seuils et de l’ARP, le calcul des azimuts vrais,
+le résultat NOAA du 9 juillet 2026 (déclinaison de 1,59° Ouest) et la
+détermination des orientations magnétiques de 124,0° / 304,0° présentée
+au § 4.2.</p>
+<p>Après approbation, l’exploitant coordonnera les actions suivantes
+pour une date commune de prise d’effet :</p>
+<figure class="tbl"><div class="tbl-scroll"><table>
+
+<thead>
+<tr>
+<th><strong>Domaine</strong></th>
+<th><strong>Actions à prévoir</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Travaux sur l’aérodrome</td>
+<td>Remplacer les marques d’identification 13 par 12 et 31 par 30.
+Recenser et modifier les panneaux portant les anciens numéros, notamment
+aux points d’attente concernés. Programmer les restrictions
+d’exploitation nécessaires aux travaux et contrôler les marquages avant
+la remise en service.</td>
+</tr>
+<tr>
+<td>Amendement de l’AIP</td>
+<td>Transmettre les données approuvées au service d’information
+aéronautique, en coordination avec l’ASECNA. Mettre à jour la
+désignation et les orientations magnétiques de la piste, la déclinaison
+magnétique publiée et sa date de référence, ainsi que les cartes et
+publications concernées. Coordonner l’entrée en vigueur selon le
+calendrier AIRAC.</td>
+</tr>
+<tr>
+<td>Procédures et bases de navigation</td>
+<td>Intégrer la désignation approuvée aux cartes de procédures, aux
+identifiants de seuil et aux données de codage. Vérifier la cohérence
+entre les procédures approuvées, les cartes diffusées aux équipages et
+les bases de navigation.</td>
+</tr>
+<tr>
+<td>Transition opérationnelle</td>
+<td>Informer les services de la circulation aérienne et les exploitants
+aériens. Faire diffuser les NOTAM nécessaires aux travaux et à la
+transition. Avant la mise en service sous la désignation 12/30, vérifier
+la concordance entre les numéros visibles sur le terrain, l’AIP, les
+cartes et les données de navigation.</td>
+</tr>
+</tbody>
+</table></div><figcaption>Tableau 7 – Actions à coordonner pour la mise en service de la désignation 12/30</figcaption></figure>
+
+</section><section class="chap" id="annexes"><header class="chap-head"><span class="kicker">Annexes techniques</span><h2 class="chap-title">Annexes</h2></header>
+<p>Annexe A – Inventaire consolidé des obstacles</p>
+<p>Annexe B – Comparaison avec l’inventaire 2014 et obstacles non
+retrouvés</p>
+<p>Annexe C – Paramètres géodésiques (WGS 84, UTM 32S, EGM2008)</p>
+<p>Annexe D – Paramètres d’acquisition LiDAR (hauteur de vol,
+recouvrement, densité de points)</p>
+<p>Annexe E – Plans cartographiques grand format</p>
+<p>Annexe F – Données de contrôle GNSS</p>
+<p>Annexe G – Fiches individuelles des obstacles (39 fiches)</p>
+<h3 id="annexe-c-parametres-geodesiques">Annexe C – Paramètres
+géodésiques</h3>
+<p>Toutes les coordonnées du rapport, des fiches et du listing sont
+exprimées dans le système suivant :</p>
+<figure class="tbl"><div class="tbl-scroll"><table>
+
+<thead>
+<tr>
+<th><strong>Paramètre</strong></th>
+<th><strong>Valeur</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Système géodésique</td>
+<td>WGS 84 (World Geodetic System 1984)</td>
+</tr>
+<tr>
+<td>Ellipsoïde</td>
+<td>WGS 84 – a = 6 378 137 m ; 1/f = 298,257223563</td>
+</tr>
+<tr>
+<td>Projection</td>
+<td>UTM (Transverse Mercator), zone 32 Sud</td>
+</tr>
+<tr>
+<td>Code EPSG</td>
+<td>32732 (WGS 84 / UTM zone 32S)</td>
+</tr>
+<tr>
+<td>Méridien central</td>
+<td>9° Est</td>
+</tr>
+<tr>
+<td>Latitude d’origine</td>
+<td>0° (équateur)</td>
+</tr>
+<tr>
+<td>Facteur d’échelle (k0)</td>
+<td>0,9996</td>
+</tr>
+<tr>
+<td>Fausse abscisse (False Easting)</td>
+<td>500 000 m</td>
+</tr>
+<tr>
+<td>Fausse ordonnée (False Northing)</td>
+<td>10 000 000 m</td>
+</tr>
+<tr>
+<td>Unité</td>
+<td>mètre (altitudes aussi en pieds : 1 ft = 0,3048 m)</td>
+</tr>
+<tr>
+<td>Référence altimétrique</td>
+<td>Géoïde EGM2008 – altitudes au-dessus du niveau moyen de la mer
+(ASL)</td>
+</tr>
+<tr>
+<td>Point de référence du levé</td>
+<td>ARP de l’aérodrome (altitude ajustée 9,03 m)</td>
+</tr>
+<tr>
+<td>Facteur d’échelle local (zone FOGX)</td>
+<td>≈ 0,99977 (distances UTM × 1,00023 = distances au terrain)</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="annexe-d-parametres-d-acquisition-lidar">Annexe D – Paramètres
+d’acquisition LiDAR</h3>
+<figure class="tbl"><div class="tbl-scroll"><table>
+
+<thead>
+<tr>
+<th><strong>Paramètre</strong></th>
+<th><strong>Valeur</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Date(s) d’acquisition</td>
+<td>Du 9 au 11 juillet 2026</td>
+</tr>
+<tr>
+<td>Drone</td>
+<td>DJI Matrice 350 RTK</td>
+</tr>
+<tr>
+<td>Capteur LiDAR / caméra</td>
+<td>DJI Zenmuse L2 (LiDAR + caméra RGB 20 MP)</td>
+</tr>
+<tr>
+<td>Station de base</td>
+<td>DJI D-RTK 2, positionnée depuis l’ARP</td>
+</tr>
+<tr>
+<td>Hauteur de vol (au-dessus du sol)</td>
+<td>80 m au-dessus de la piste ; 100 à 120 m sur le reste de
+l’emprise</td>
+</tr>
+<tr>
+<td>Vitesse de vol</td>
+<td>8 à 12 m/s selon le plan de vol</td>
+</tr>
+<tr>
+<td>Recouvrement</td>
+<td>60 à 70 %</td>
+</tr>
+<tr>
+<td>Mode d’écho LiDAR</td>
+<td>Triple retour</td>
+</tr>
+<tr>
+<td>Surface couverte</td>
+<td>≈ 630 ha</td>
+</tr>
+<tr>
+<td>Densité du nuage de points</td>
+<td>80 à 120 pts/m²</td>
+</tr>
+<tr>
+<td>GSD de la caméra (calculé)</td>
+<td>≈ 2,2 cm à 80 m ; 2,7 cm à 100 m ; 3,3 cm à 120 m</td>
+</tr>
+<tr>
+<td>Résolution de l’orthophotographie et du MNT / MNS livrés</td>
+<td>5 cm × 5 cm</td>
+</tr>
+<tr>
+<td>Logiciels de traitement</td>
+<td>DJI Terra, Global Mapper, AutoCAD Map 3D</td>
+</tr>
+<tr>
+<td>Précision altimétrique annoncée</td>
+<td>± 0,10 m</td>
+</tr>
+</tbody>
+</table></div></figure>
+<h3 id="annexe-f-donnees-de-controle-gnss">Annexe F – Données de
+contrôle GNSS</h3>
+<p>Stationnement GNSS sur l’ARP</p>
+<figure class="tbl"><div class="tbl-scroll"><table>
+
+<thead>
+<tr>
+<th><strong>Paramètre</strong></th>
+<th><strong>Valeur</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Récepteur</td>
+<td>ComNav T300 (GNSS bifréquence)</td>
+</tr>
+<tr>
+<td>Mode d’observation</td>
+<td>RTK</td>
+</tr>
+<tr>
+<td>Date et durée du stationnement</td>
+<td>9 juillet 2026 ; environ 30 min</td>
+</tr>
+<tr>
+<td>ARP 2014 (rapport 2014)</td>
+<td>02°47’14,823” S – 010°03’03,058” E, soit X 616 802,365 / Y 9 691
+848,397 ; altitude aérodrome 9 m (30 ft), arrondie</td>
+</tr>
+<tr>
+<td>ARP 2026 ajusté (X / Y / Z)</td>
+<td>616 802,582 / 9 691 848,792 / 9,03 m</td>
+</tr>
+<tr>
+<td>Écart ARP 2026 – 2014</td>
+<td>ΔX +0,22 m ; ΔY +0,40 m ; écart en plan 0,45 m ; ΔZ +0,03 m
+(indicatif) ; Δlatitude −0,0129″ ; Δlongitude +0,0070″</td>
+</tr>
+<tr>
+<td>Seuil 13 2014 (rapport 2014)</td>
+<td>02°46’59,077” S – 010°02’38,412” E, soit X 616 041,761 / Y 9 692
+332,612 ; 7,84 m</td>
+</tr>
+<tr>
+<td>Seuil 13 2026 (X / Y / Z)</td>
+<td>616 041,870 / 9 692 332,876 / 8,39 m</td>
+</tr>
+<tr>
+<td>Écart seuil 13 2026 – 2014</td>
+<td>ΔX +0,11 m ; ΔY +0,26 m ; écart en plan 0,29 m ; ΔZ +0,55 m ;
+Δlatitude −0,0086″ ; Δlongitude +0,0035″</td>
+</tr>
+</tbody>
+</table></div></figure>
+<p>Écart = 2026 – 2014. Écart en plan = √(ΔX² + ΔY²). Δlatitude et
+Δlongitude en secondes d’arc. L’altitude 2014 de l’ARP est l’altitude de
+l’aérodrome arrondie au mètre : son ΔZ est indicatif. Écarts dus au
+décalage des positions de 2014 par rapport au marquage actuel (voir §
+4.1). Le seuil 31 ne figure pas dans le rapport 2014.</p>
+</section>
+
+    <section class="download" id="telecharger">
+      <div>
+        <span class="kicker">Rapport complet</span>
+        <h2>Télécharger le rapport au format PDF</h2>
+        <p>Version de référence du document DROING-ASSALA-FOGX-RPT-2026-001 (V0, Juillet 2026), avec la mise en page, les tableaux et toutes les figures.</p>
+      </div>
+      <a class="btn primary lg" href="assets/pdf/FOGX_Rapport_Releve_Obstacles_Juillet2026.pdf" download>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 3.3 3.3V3h2zM5 18h14v2H5z"/></svg>
+        Télécharger le PDF · 3,9 Mo
+      </a>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <img src="assets/img/logo-blanc.png" alt="Drone Inspect Gabon" height="40">
+  <p>Drone Inspect Gabon pour ASSALA · DROING-ASSALA-FOGX-RPT-2026-001 · V0 · Juillet 2026</p>
+  <p class="small">Système géodésique WGS 84 · Projection UTM 32 Sud (EPSG 32732) · Altitudes EGM2008</p>
+</footer>
+
+<a class="to-top" href="#top" aria-label="Revenir en haut">↑</a>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Fermer">×</button>
+  <img alt="">
+  <p class="lb-cap"></p>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

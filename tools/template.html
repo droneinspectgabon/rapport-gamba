@@ -23,6 +23,7 @@
   <a class="brand" href="#top" aria-label="Haut de page">
     <img src="assets/img/logo-blanc.png" alt="{{PRESTATAIRE}}" height="34">
   </a>
+  <span class="cobrand" aria-label="Client : {{CLIENT}}"><span class="cobrand-sep"></span><img src="assets/img/logo-client-blanc.png" alt="{{CLIENT}}" height="40"></span>
   <span class="topbar-title">{{AERODROME}} · {{DATE}}</span>
   <div class="topbar-actions">
     <button class="btn ghost" id="toc-toggle" aria-controls="toc" aria-expanded="false">Sommaire</button>
@@ -37,7 +38,7 @@
     <h1>{{TITRE}}<span>{{AERODROME}}</span></h1>
     <p class="lead">{{SOUSTITRE}}.</p>
     <dl class="meta">
-      <div><dt>Client</dt><dd>{{CLIENT}}</dd></div>
+      <div class="meta-client"><dt>Client</dt><dd><img src="assets/img/logo-client-blanc.png" alt="{{CLIENT}}" height="64"></dd></div>
       <div><dt>Prestataire</dt><dd>{{PRESTATAIRE}}</dd></div>
       <div><dt>Version</dt><dd>{{VERSION}}</dd></div>
       <div><dt>Date</dt><dd>{{DATE}}</dd></div>
@@ -90,7 +91,11 @@
 </div>
 
 <footer class="footer">
-  <img src="assets/img/logo-blanc.png" alt="{{PRESTATAIRE}}" height="40">
+  <div class="footer-logos">
+    <img src="assets/img/logo-blanc.png" alt="{{PRESTATAIRE}}" height="40">
+    <span class="cobrand-sep"></span>
+    <img src="assets/img/logo-client-blanc.png" alt="{{CLIENT}}" height="56">
+  </div>
   <p>{{PRESTATAIRE}} pour {{CLIENT}} · {{REFERENCE}} · {{VERSION}} · {{DATE}}</p>
   <p class="small">Système géodésique WGS 84 · Projection UTM 32 Sud (EPSG 32732) · Altitudes EGM2008</p>
 </footer>

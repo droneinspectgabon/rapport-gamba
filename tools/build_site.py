@@ -115,6 +115,25 @@ def make_logo_white():
     Image.open(SRC / "logo.png").save(IMG / "logo.png", optimize=True)
 
 
+def make_client_logo():
+    """Logo du client : version d'origine et version blanche pour les fonds sombres."""
+    src = SRC / "logo_client.png"
+    if not src.exists():
+        return
+    im = Image.open(src).convert("RGBA")
+    im = im.crop(Image.eval(im.convert("L"), lambda v: 255 - v).getbbox() or (0, 0, im.width, im.height))
+    im.save(IMG / "logo-client.png", optimize=True)
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if r > 150 and r - g > 60 and r - b > 60:      # barre rouge conservée
+                continue
+            lum = (r + g + b) / 3
+            px[x, y] = (255, 255, 255, int(a * (1 - lum / 255)))
+    im.save(IMG / "logo-client-blanc.png", optimize=True)
+
+
 def make_hero(cover: Path):
     """La photo de couverture contient deux vues : on garde la piste (moitié haute)."""
     im = Image.open(cover).convert("RGB")
@@ -129,7 +148,7 @@ def make_hero(cover: Path):
 # --------------------------------------------------------------------------
 # Conversion du contenu
 # --------------------------------------------------------------------------
-CAPTION_RE = re.compile(r"^(Figure \d+|Tableau \d+|Plan E-\d+)\s*[–-]")
+CAPTION_RE = re.compile(r"^(Figure \d+|Photo \d+|Tableau \d+|Plan E-\d+)\s*[–-]")
 
 
 def text_of(tag):
@@ -410,6 +429,7 @@ def main():
             f.unlink()
     build_pdf()
     make_logo_white()
+    make_client_logo()
     with tempfile.TemporaryDirectory() as tmp:
         cwd = os.getcwd()
         os.chdir(tmp)

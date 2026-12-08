@@ -349,3 +349,15 @@ body::before {
   .toc { top: var(--topbar); }
 }
 @media print { .chapter-tabs, body::before { display: none !important; } .chap-head { color: #000; background: none; } }
+
+/* ==== Logo client ASSALA Energy (ajout v3) ==== */
+.cobrand { display: flex; align-items: center; gap: 16px; }
+.cobrand img { height: 40px; width: auto; display: block; }
+.cobrand-sep { display: inline-block; width: 1px; height: 30px; background: rgba(255, 255, 255, .25); }
+.meta-client dd img { height: 64px; width: auto; display: block; margin-top: -4px; }
+.meta { align-items: flex-end; }
+.footer-logos { display: flex; align-items: center; justify-content: center; gap: 22px; }
+.footer-logos img { width: auto; }
+.footer-logos img:first-child { height: 40px; }
+.footer-logos img:last-child { height: 56px; }
+@media (max-width: 620px) { .cobrand img { height: 32px; } .cobrand { gap: 10px; } }

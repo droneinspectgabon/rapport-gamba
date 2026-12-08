@@ -16,6 +16,7 @@ Le site reprend tout le rapport (13 chapitres et annexes C, D, F), avec ses figu
 | `source/rapport.docx` | Rapport Word, source du site |
 | `source/rapport.pdf` | PDF officiel utilisé pour le téléchargement |
 | `source/logo.png` | Logo Drone Inspect Gabon |
+| `source/logo_client.png` | Logo ASSALA Energy (client) |
 | `tools/build_site.py` | Script qui génère le site à partir du Word |
 | `tools/template.html` | Gabarit de la page |
 | `.github/workflows/pages.yml` | Publication automatique sur GitHub Pages |

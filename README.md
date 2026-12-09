@@ -2,7 +2,7 @@
 
 Site web du rapport **DROING-ASSALA-FOGX-RPT-2026-001** : relevé et caractérisation des obstacles de l'aérodrome de Gamba (FOGX), juillet 2026, réalisé par Drone Inspect Gabon pour ASSALA.
 
-Le site reprend tout le rapport (13 chapitres et annexes C, D, F), avec ses figures, ses tableaux et un inventaire des obstacles consultable. En fin de page, on peut télécharger le rapport en PDF.
+Le site reprend tout le rapport (13 chapitres et annexes C, D, F), avec ses figures, ses photos, ses tableaux et un inventaire des obstacles consultable. En fin de page, on peut télécharger le rapport en PDF et les livrables du levé (fiches, inventaire Excel, plans, orthophotographie).
 
 ## Contenu du dépôt
 
@@ -17,6 +17,7 @@ Le site reprend tout le rapport (13 chapitres et annexes C, D, F), avec ses figu
 | `source/rapport.pdf` | PDF officiel utilisé pour le téléchargement |
 | `source/logo.png` | Logo Drone Inspect Gabon |
 | `source/logo_client.png` | Logo ASSALA Energy (client) |
+| `source/livrables/` | Livrables téléchargeables (fiches, Excel, plans, orthophoto) ; liste dans `LIVRABLES` de `tools/build_site.py` |
 | `tools/build_site.py` | Script qui génère le site à partir du Word |
 | `tools/template.html` | Gabarit de la page |
 | `.github/workflows/pages.yml` | Publication automatique sur GitHub Pages |

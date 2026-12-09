@@ -59,6 +59,22 @@ CHIFFRES = [
     ("12/30", "désignation calculée"),
 ]
 
+# Livrables proposés au téléchargement (fichiers placés dans source/livrables/)
+LIVRABLES = [
+    ("FOGX_Fiches_des_obstacles.pdf", "Fiches individuelles des obstacles",
+     "Annexe G – 39 fiches : coordonnées, altitudes, vues orthophoto, MNS et nuage de points."),
+    ("FOGX_Inventaire_obstacles_juillet2026.xlsx", "Inventaire des obstacles (Excel)",
+     "Annexes A et B – inventaire consolidé, ARP et seuils, obstacles non retrouvés."),
+    ("FOGX_Plan_obstacles_orthophoto.pdf", "Plan E-1 – Obstacles sur orthophotographie",
+     "Cartographie des obstacles sur l’orthophotographie (DOM)."),
+    ("FOGX_Plan_obstacles_MNT.pdf", "Plan E-2 – Obstacles sur MNT",
+     "Cartographie des obstacles sur le modèle numérique de terrain."),
+    ("FOGX_Plan_obstacles_MNS.pdf", "Plan E-3 – Obstacles sur MNS",
+     "Cartographie des obstacles sur le modèle numérique de surface."),
+    ("FOGX_Orthophoto_generale.pdf", "Orthophotographie générale",
+     "Orthophotographie de l’aérodrome de Gamba – FOGX."),
+]
+
 MAX_WEB = 1800      # largeur max des images affichées
 MAX_FULL = 3200     # largeur max des images en plein écran
 
@@ -387,6 +403,7 @@ def render(nav, body, fiche_html, sigles_html):
             .replace("{{STATS}}", stats)
             .replace("{{FICHE}}", fiche_html)
             .replace("{{SIGLES}}", sigles_html)
+            .replace("{{LIVRABLES}}", build_livrables())
             .replace("{{PDF}}", pdf)
             .replace("{{PDF_SIZE}}", f"{pdf_size:.1f}".replace(".", ","))
             .replace("{{TITRE}}", m["titre"])
@@ -397,6 +414,28 @@ def render(nav, body, fiche_html, sigles_html):
             .replace("{{REFERENCE}}", m["reference"])
             .replace("{{VERSION}}", m["version"])
             .replace("{{DATE}}", m["date"]))
+
+
+def build_livrables():
+    """Copie les livrables dans assets/livrables et renvoie le HTML des cartes."""
+    dest = ROOT / "assets" / "livrables"
+    dest.mkdir(parents=True, exist_ok=True)
+    cards = []
+    for fname, titre, desc in LIVRABLES:
+        src = SRC / "livrables" / fname
+        if not src.exists():
+            print(f"Livrable absent, ignoré : {fname}")
+            continue
+        shutil.copyfile(src, dest / fname)
+        size = src.stat().st_size / 1e6
+        ext = src.suffix.lower().lstrip(".")
+        taille = f"{size:.1f}".replace(".", ",") + " Mo" if size >= 0.1 else f"{src.stat().st_size // 1024} Ko"
+        cards.append(
+            f'<a class="liv" href="assets/livrables/{html.escape(fname)}" download>'
+            f'<span class="liv-ext {ext}">{ext.upper()}</span>'
+            f'<span class="liv-body"><b>{html.escape(titre)}</b><span>{html.escape(desc)}</span></span>'
+            f'<span class="liv-size">{taille}<i aria-hidden="true">↓</i></span></a>')
+    return "".join(cards)
 
 
 def build_pdf():

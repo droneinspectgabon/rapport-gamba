@@ -361,3 +361,23 @@ body::before {
 .footer-logos img:first-child { height: 40px; }
 .footer-logos img:last-child { height: 56px; }
 @media (max-width: 620px) { .cobrand img { height: 32px; } .cobrand { gap: 10px; } }
+
+/* ==== Livrables téléchargeables (ajout v4) ==== */
+.liv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 8px 0 0; }
+.liv {
+  display: flex; align-items: center; gap: 16px; padding: 16px 18px; border-radius: 12px; text-decoration: none;
+  background: #fff; border: 1px solid var(--line); color: var(--ink); transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.liv:hover { border-color: var(--green); box-shadow: 0 8px 22px rgba(13, 25, 35, .10); transform: translateY(-1px); }
+.liv-ext {
+  flex: 0 0 52px; height: 60px; border-radius: 8px; display: grid; place-items: center;
+  font: 600 12px/1 var(--mono); letter-spacing: .06em; color: #fff; background: #b3412e;
+  clip-path: polygon(0 0, 72% 0, 100% 22%, 100% 100%, 0 100%);
+}
+.liv-ext.xlsx { background: #2f6b3a; }
+.liv-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.liv-body b { font-size: 15.5px; line-height: 1.3; }
+.liv-body span { font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+.liv-size { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 500 12px/1 var(--mono); color: var(--muted); }
+.liv-size i { font-style: normal; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--amber); color: var(--navy); font-size: 16px; }
+@media (max-width: 760px) { .liv-grid { grid-template-columns: 1fr; } }

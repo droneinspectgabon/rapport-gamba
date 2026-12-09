@@ -58,7 +58,7 @@
 <div class="layout">
   <nav class="toc" id="toc" aria-label="Sommaire">
     <p class="toc-head">Sommaire</p>
-    <ol>{{NAV}}</ol>
+    <ol>{{NAV}}<li><a class="lvl1" href="#livrables"><span class="n">↓</span>Livrables</a></li></ol>
     <a class="toc-pdf" href="{{PDF}}" download>
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 3.3 3.3V3h2zM5 18h14v2H5z"/></svg>
       Rapport complet (PDF)
@@ -75,6 +75,13 @@
     </details>
 
     {{SECTIONS}}
+
+    <section class="chap livrables-sec" id="livrables">
+      <header class="chap-head"><span class="kicker">Téléchargements</span>
+      <h2 class="chap-title">Livrables du levé</h2></header>
+      <p>Documents remis avec le rapport : fiches des obstacles, inventaire au format Excel, plans cartographiques et orthophotographie.</p>
+      <div class="liv-grid">{{LIVRABLES}}</div>
+    </section>
 
     <section class="download" id="telecharger">
       <div>

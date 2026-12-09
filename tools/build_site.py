@@ -54,7 +54,7 @@ CHIFFRES = [
     ("39", "obstacles inventoriés"),
     ("21", "nouveaux obstacles"),
     ("10", "obstacles de 2014 non retrouvés"),
-    ("630 ha", "couverts par le LiDAR"),
+    ("600 ha", "de VSS couverts par le LiDAR"),
     ("1 802,9 m", "entre seuils"),
     ("12/30", "désignation calculée"),
 ]
@@ -67,13 +67,19 @@ LIVRABLES = [
      "Annexes A et B – inventaire consolidé, ARP et seuils, obstacles non retrouvés."),
     ("FOGX_Plan_obstacles_orthophoto.pdf", "Plan E-1 – Obstacles sur orthophotographie",
      "Cartographie des obstacles sur l’orthophotographie (DOM)."),
-    ("FOGX_Plan_obstacles_MNT.pdf", "Plan E-2 – Obstacles sur MNT",
-     "Cartographie des obstacles sur le modèle numérique de terrain."),
-    ("FOGX_Plan_obstacles_MNS.pdf", "Plan E-3 – Obstacles sur MNS",
+    ("FOGX_Plan_obstacles_MNS.pdf", "Plan E-2 – Obstacles sur MNS",
      "Cartographie des obstacles sur le modèle numérique de surface."),
-    ("FOGX_Orthophoto_generale.pdf", "Orthophotographie générale",
-     "Orthophotographie de l’aérodrome de Gamba – FOGX."),
+    ("FOGX_Plan_obstacles_MNT.pdf", "Plan E-3 – Obstacles sur MNT",
+     "Cartographie des obstacles sur le modèle numérique de terrain."),
 ]
+
+# Liens ajoutés sur la liste des annexes du rapport
+LIENS_ANNEXES = {
+    "A": "assets/livrables/FOGX_Inventaire_obstacles_juillet2026.xlsx",
+    "B": "assets/livrables/FOGX_Inventaire_obstacles_juillet2026.xlsx",
+    "E": "#livrables",
+    "G": "assets/livrables/FOGX_Fiches_des_obstacles.pdf",
+}
 
 MAX_WEB = 1800      # largeur max des images affichées
 MAX_FULL = 3200     # largeur max des images en plein écran
@@ -151,7 +157,15 @@ def make_client_logo():
 
 
 def make_hero(cover: Path):
-    """La photo de couverture contient deux vues : on garde la piste (moitié haute)."""
+    """Image d'accueil : source/hero.jpg si présent, sinon le haut de la photo de couverture."""
+    if (SRC / "hero.jpg").exists():
+        im = Image.open(SRC / "hero.jpg").convert("RGB")
+        w, h = im.size
+        top = im.crop((0, int(h * 0.18), w, int(h * 0.18) + int(w * 0.46)))
+        if top.width > 2400:
+            top = top.resize((2400, round(top.height * 2400 / top.width)), Image.LANCZOS)
+        top.save(IMG / "hero-piste.jpg", quality=84, optimize=True, progressive=True)
+        return
     im = Image.open(cover).convert("RGB")
     top = im.crop((0, 0, im.width, int(im.height * 0.485)))
     if top.width < 1600:
@@ -164,7 +178,7 @@ def make_hero(cover: Path):
 # --------------------------------------------------------------------------
 # Conversion du contenu
 # --------------------------------------------------------------------------
-CAPTION_RE = re.compile(r"^(Figure \d+|Photo \d+|Tableau \d+|Plan E-\d+)\s*[–-]")
+CAPTION_RE = re.compile(r"^(Figure \d+|Photo \d+(\s*\([^)]*\))?|Tableau \d+|Plan E-\d+)\s*[–-]")
 
 
 def text_of(tag):
@@ -348,7 +362,20 @@ def convert(docx: Path, media_dir: Path):
         if tag.name not in ("img",):
             tag.attrs.pop("style", None)
 
-    # 5. Sections et navigation
+    # 5. Liens de téléchargement sur la liste des annexes
+    for p in soup.find_all("p"):
+        m = re.match(r"^Annexe ([A-Z]) [–-]", text_of(p))
+        if m and m.group(1) in LIENS_ANNEXES and not p.find("a"):
+            href = LIENS_ANNEXES[m.group(1)]
+            a = soup.new_tag("a", href=href, attrs={"class": "annex-link"})
+            if not href.startswith("#"):
+                a["download"] = ""
+            for c in list(p.contents):
+                a.append(c.extract())
+            p.append(a)
+            p["class"] = "annex-item"
+
+    # 6. Sections et navigation
     nav = []
     body = []
     current = None
@@ -420,6 +447,10 @@ def build_livrables():
     """Copie les livrables dans assets/livrables et renvoie le HTML des cartes."""
     dest = ROOT / "assets" / "livrables"
     dest.mkdir(parents=True, exist_ok=True)
+    keep = {f for f, _, _ in LIVRABLES}
+    for old in dest.iterdir():
+        if old.is_file() and old.name not in keep:
+            old.unlink()
     cards = []
     for fname, titre, desc in LIVRABLES:
         src = SRC / "livrables" / fname

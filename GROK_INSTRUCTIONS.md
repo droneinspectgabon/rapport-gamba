@@ -81,14 +81,14 @@ Ouvrir `https://<COMPTE>.github.io/fogx-rapport-obstacles/` et contrôler chaque
 
 | # | Contrôle | Résultat attendu |
 |---|---|---|
-| 1 | Page d'accueil | Photo de la piste, titre « Relevé et caractérisation des obstacles », logo ASSALA Energy en blanc dans la rubrique « Client », six chiffres clés (39, 21, 10, 630 ha, 1 802,9 m, 12/30) |
+| 1 | Page d'accueil | Photo de la piste, titre « Relevé et caractérisation des obstacles », logo ASSALA Energy en blanc dans la rubrique « Client », six chiffres clés (39, 21, 10, 600 ha, 1 802,9 m, 12/30) |
 | 2 | Navigation | Barre du haut avec les logos Drone Inspect Gabon et ASSALA Energy ; barre d'onglets 1 à 13 puis A ; sommaire à gauche ; le chapitre lu est surligné |
-| 3 | Figures | Figures 1 à 8, photos 1 à 5 et plans E-1 à E-3 visibles ; un clic agrandit l'image |
+| 3 | Figures | Figures 1 à 11, photos 1 à 7 et plans E-1 à E-3 visibles ; un clic agrandit l'image |
 | 4 | Tableau 4 (inventaire) | 39 obstacles ; la recherche « GX0915 » affiche 1 / 39 |
 | 5 | Chapitre 4.2 | Déclinaison 1,59° Ouest, azimuts magnétiques 124,0° / 304,0°, désignation calculée 12/30 |
 | 6 | Chapitre 13 | Recommandations 13.1 et 13.2 avec les tableaux 6 et 7 |
-| 7 | Bouton « Télécharger le PDF » (en haut et en bas de page) | Télécharge `FOGX_Rapport_Releve_Obstacles_Juillet2026.pdf` (environ 5,6 Mo) |
-| 7 bis | Section « Livrables du levé » | 6 fichiers téléchargeables : fiches des obstacles (20,7 Mo), inventaire Excel, plans E-1, E-2, E-3 et orthophotographie générale |
+| 7 | Bouton « Télécharger le PDF » (en haut et en bas de page) | Télécharge `FOGX_Rapport_Releve_Obstacles_Juillet2026.pdf` (environ 7 Mo) |
+| 7 bis | Annexes et livrables | Dans « Annexes », les liens A, B, E et G fonctionnent ; la section « Livrables du levé » propose 5 fichiers : fiches des obstacles (20,7 Mo), inventaire Excel, plans E-1 (orthophoto), E-2 (MNS) et E-3 (MNT) |
 | 8 | Téléphone | La page s'affiche sans débordement ; le bouton « Sommaire » ouvre le menu |
 
 Si une image ou le PDF ne s'affiche pas, vérifier dans le dépôt que le fichier existe dans `assets/` avec exactement le même nom, majuscules comprises.

@@ -31,8 +31,13 @@ jobs:
         if: hashFiles('source/rapport.pdf') == ''
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libreoffice-writer
 
+      - name: Installer Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Installer les modules Python
-        run: pip install beautifulsoup4==4.12.3 Pillow==10.4.0
+        run: python3 -m pip install beautifulsoup4==4.12.3 Pillow==10.4.0
 
       - name: Construire le site à partir de source/rapport.docx
         run: python3 tools/build_site.py
